@@ -144,6 +144,10 @@ const SECOND_LECTURE_7_EXAM_KEY = "secondLecture7Exam";
 const SECOND_LECTURE_7_EXAM_ID = "second-lecture-7-exam";
 const SECOND_LECTURE_8_EXAM_KEY = "secondLecture8Exam";
 const SECOND_LECTURE_8_EXAM_ID = "second-lecture-8-exam";
+const SECOND_LECTURE_9_EXAM_KEY = "secondLecture9Exam";
+const SECOND_LECTURE_9_EXAM_ID = "second-lecture-9-exam";
+const SECOND_LECTURE_10_EXAM_KEY = "secondLecture10Exam";
+const SECOND_LECTURE_10_EXAM_ID = "second-lecture-10-exam";
 
 /*
   ============================
@@ -645,6 +649,36 @@ const SECOND_SECONDARY_EIGHTH_LECTURE = {
   homeworkTitle: "واجب بين الذوق والعقل",
   homeworkVideoUrl: "https://youtu.be/U1KHouneduU?si=beIrez25hVEYZYL4",
   courseLectureKey: "second-secondary-lecture-8",
+};
+
+const SECOND_SECONDARY_NINTH_LECTURE = {
+  id: "lesson-9",
+  title: "المحاضرة التاسعة شرح نص أثر الكلمة وحفظ اللسان",
+  description: "سلّم امتحان المحاضرة التاسعة أولًا لفتح فيديو المحاضرة.",
+  youtubeUrl: "https://youtu.be/NxOnGN1KVFg",
+  videoUrl: "https://youtu.be/NxOnGN1KVFg",
+  videoTitle: "المحاضرة التاسعة شرح نص أثر الكلمة وحفظ اللسان",
+  exam1: true,
+  exam1Key: SECOND_LECTURE_9_EXAM_KEY,
+  exam1Title: "امتحان المحاضرة التاسعة",
+  requiresPreviousExam: true,
+  requiredExamId: SECOND_LECTURE_9_EXAM_ID,
+  courseLectureKey: "second-secondary-lecture-9",
+};
+
+const SECOND_SECONDARY_TENTH_LECTURE = {
+  id: "lesson-10",
+  title: "المحاضرة العاشرة شرح الإيجاز والإطناب",
+  description: "سلّم امتحان المحاضرة العاشرة أولًا لفتح فيديو المحاضرة.",
+  youtubeUrl: "https://youtu.be/rnZZYq5dHfU",
+  videoUrl: "https://youtu.be/rnZZYq5dHfU",
+  videoTitle: "المحاضرة العاشرة شرح الإيجاز والإطناب",
+  exam1: true,
+  exam1Key: SECOND_LECTURE_10_EXAM_KEY,
+  exam1Title: "امتحان المحاضرة العاشرة",
+  requiresPreviousExam: true,
+  requiredExamId: SECOND_LECTURE_10_EXAM_ID,
+  courseLectureKey: "second-secondary-lecture-10",
 };
 
 /*
@@ -1606,6 +1640,26 @@ function AllCourses({
     }
 
     /*
+      تانية ثانوي - كورس الشهر الثالث: المحاضرتان التاسعة والعاشرة فقط
+    */
+
+    if (course.id === "second-month-3-course") {
+      return {
+        ...course,
+        lessons: [
+          {
+            ...SECOND_SECONDARY_NINTH_LECTURE,
+            courseLectureKey: "second-secondary-lecture-9",
+          },
+          {
+            ...SECOND_SECONDARY_TENTH_LECTURE,
+            courseLectureKey: "second-secondary-lecture-10",
+          },
+        ],
+      };
+    }
+
+    /*
       ============================
       تانية ثانوي
       ============================
@@ -1740,6 +1794,17 @@ function AllCourses({
         const eighthLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-8" || lesson?.courseLectureKey === "second-secondary-lecture-8");
         if (eighthLessonIndex >= 0) lessons[eighthLessonIndex] = { ...lessons[eighthLessonIndex], ...SECOND_SECONDARY_EIGHTH_LECTURE, courseLectureKey: "second-secondary-lecture-8" };
         else lessons.push({ ...SECOND_SECONDARY_EIGHTH_LECTURE, courseLectureKey: "second-secondary-lecture-8" });
+      }
+
+      // المحاضرتان التاسعة والعاشرة تظهران في كورس الترم فقط (وكورس الشهر الثالث له قائمته الخاصة).
+      if (course.id === "second-term-course") {
+        const ninthSecondLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-9" || lesson?.courseLectureKey === "second-secondary-lecture-9");
+        if (ninthSecondLessonIndex >= 0) lessons[ninthSecondLessonIndex] = { ...lessons[ninthSecondLessonIndex], ...SECOND_SECONDARY_NINTH_LECTURE, courseLectureKey: "second-secondary-lecture-9" };
+        else lessons.push({ ...SECOND_SECONDARY_NINTH_LECTURE, courseLectureKey: "second-secondary-lecture-9" });
+
+        const tenthSecondLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-10" || lesson?.courseLectureKey === "second-secondary-lecture-10");
+        if (tenthSecondLessonIndex >= 0) lessons[tenthSecondLessonIndex] = { ...lessons[tenthSecondLessonIndex], ...SECOND_SECONDARY_TENTH_LECTURE, courseLectureKey: "second-secondary-lecture-10" };
+        else lessons.push({ ...SECOND_SECONDARY_TENTH_LECTURE, courseLectureKey: "second-secondary-lecture-10" });
       }
 
       // مراجعة أكتوبر: فيديو فقط في كورس الشهر الثاني وكورس الترم.
@@ -2602,7 +2667,16 @@ function AllCourses({
                   active: true,
                   isPublished: true,
                   status: "active",
-                  lessons: [],
+                  lessons: [
+                    {
+                      ...SECOND_SECONDARY_NINTH_LECTURE,
+                      courseLectureKey: "second-secondary-lecture-9",
+                    },
+                    {
+                      ...SECOND_SECONDARY_TENTH_LECTURE,
+                      courseLectureKey: "second-secondary-lecture-10",
+                    },
+                  ],
                 };
 
           const thirdMonthOneCourse =
@@ -4998,6 +5072,21 @@ function AllCourses({
         lesson.id === "lesson-9"
       ) {
         window.alert("سلّم امتحان المحاضرة التاسعة أولًا لفتح فيديو المحاضرة.");
+      }
+
+      /*
+        تانية ثانوي - المحاضرتان التاسعة والعاشرة
+      */
+      else if (
+        ["second-month-3-course", "second-term-course"].includes(course.id) &&
+        lesson.id === "lesson-9"
+      ) {
+        window.alert("سلّم امتحان المحاضرة التاسعة أولًا لفتح فيديو المحاضرة.");
+      } else if (
+        ["second-month-3-course", "second-term-course"].includes(course.id) &&
+        lesson.id === "lesson-10"
+      ) {
+        window.alert("سلّم امتحان المحاضرة العاشرة أولًا لفتح فيديو المحاضرة.");
       } else {
         window.alert(
           "سلّم الامتحان السابق أولًا لفتح فيديو المحاضرة."
@@ -6608,6 +6697,14 @@ function AllCourses({
       ["third-month-2-course", "third-term-course"].includes(course.id) &&
       (finalExamKey === THIRD_LECTURE_8_EXAM_KEY || examKey === THIRD_LECTURE_8_EXAM_KEY);
 
+    const isSecondLectureNineExam =
+      ["second-month-3-course", "second-term-course"].includes(course.id) &&
+      (finalExamKey === SECOND_LECTURE_9_EXAM_KEY || examKey === SECOND_LECTURE_9_EXAM_KEY);
+
+    const isSecondLectureTenExam =
+      ["second-month-3-course", "second-term-course"].includes(course.id) &&
+      (finalExamKey === SECOND_LECTURE_10_EXAM_KEY || examKey === SECOND_LECTURE_10_EXAM_KEY);
+
     const isThirdLectureNineExam =
       ["third-month-3-course", "third-term-course"].includes(course.id) &&
       (finalExamKey === THIRD_LECTURE_9_EXAM_KEY || examKey === THIRD_LECTURE_9_EXAM_KEY);
@@ -6843,6 +6940,8 @@ function AllCourses({
       // امتحان المحاضرة الثامنة لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
     } else if (isThirdLectureNineExam) {
       // امتحان المحاضرة التاسعة لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
+    } else if (isSecondLectureNineExam || isSecondLectureTenExam) {
+      // امتحانا المحاضرتين التاسعة والعاشرة لتانية ثانوي يفتحان قبل المحاضرة ولا يتطلبان مشاهدتها.
     } else if (
       isThirdLectureFiveExam
     ) {
@@ -7884,6 +7983,12 @@ function AllCourses({
           )}
           isSecondLecture8ExamCompleted={isExamCompleted(
             SECOND_LECTURE_8_EXAM_ID
+          )}
+          isSecondLecture9ExamCompleted={isExamCompleted(
+            SECOND_LECTURE_9_EXAM_ID
+          )}
+          isSecondLecture10ExamCompleted={isExamCompleted(
+            SECOND_LECTURE_10_EXAM_ID
           )}
           isSecondComprehensiveExamCompleted={
             isExamCompleted("secondMonthComprehensiveExam") ||

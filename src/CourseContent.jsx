@@ -90,6 +90,8 @@ function CourseContent({
   isSecondLecture4ExamCompleted = false,
   isSecondLecture7ExamCompleted = false,
   isSecondLecture8ExamCompleted = false,
+  isSecondLecture9ExamCompleted = false,
+  isSecondLecture10ExamCompleted = false,
   isSecondComprehensiveExamCompleted = false,
 
   /*
@@ -792,6 +794,14 @@ function CourseContent({
                 ["second-month-2-course", "second-term-course"].includes(course.id) &&
                 (lesson.id === "lesson-8" || lesson.courseLectureKey === "second-secondary-lecture-8");
 
+              const isSecondNinthLesson =
+                ["second-month-3-course", "second-term-course"].includes(course.id) &&
+                (lesson.id === "lesson-9" || lesson.courseLectureKey === "second-secondary-lecture-9");
+
+              const isSecondTenthLesson =
+                ["second-month-3-course", "second-term-course"].includes(course.id) &&
+                (lesson.id === "lesson-10" || lesson.courseLectureKey === "second-secondary-lecture-10");
+
               /*
                 =====================================
                 المحاضرة الثانية لتالتة
@@ -888,6 +898,8 @@ function CourseContent({
                     !isSecondSixthLesson &&
                     !isSecondSeventhLesson &&
                     !isSecondEighthLesson &&
+                    !isSecondNinthLesson &&
+                    !isSecondTenthLesson &&
                     !isThirdSecondLesson &&
                     !isThirdThirdLesson &&
                     !isThirdFourthLesson &&
@@ -948,6 +960,14 @@ function CourseContent({
                   (
                     isSecondEighthLesson &&
                     isSecondLecture8ExamCompleted
+                  ) ||
+                  (
+                    isSecondNinthLesson &&
+                    isSecondLecture9ExamCompleted
+                  ) ||
+                  (
+                    isSecondTenthLesson &&
+                    isSecondLecture10ExamCompleted
                   ) ||
                   (
                     isSecondThirdLesson &&
@@ -2333,6 +2353,58 @@ function CourseContent({
                         </button>
                       )}
 
+                      {/* امتحان المحاضرة التاسعة - تانية ثانوي: يظهر قبل فيديو الشرح */}
+                      {isSecondNinthLesson && hasExam1 && (
+                        <button
+                          type="button"
+                          className={`course-content-card exam-card ${unlocked ? "available" : "locked"}`}
+                          disabled={!unlocked}
+                          onClick={() => onOpenExam?.(lesson, lesson.exam1Key || "secondLecture9Exam")}
+                          style={{ width: "100%", marginBottom: "14px" }}
+                        >
+                          <div className="course-content-card-icon">
+                            {isSecondLecture9ExamCompleted ? <FaCheckCircle /> : unlocked ? <FaClipboardCheck /> : <FaLock />}
+                          </div>
+                          <div className="course-content-card-info">
+                            <h3>{lesson.exam1Title || "امتحان المحاضرة التاسعة"}</h3>
+                            <p>
+                              {!unlocked
+                                ? "فعّل الكورس أو المحاضرة أولًا لفتح الامتحان"
+                                : isSecondLecture9ExamCompleted
+                                  ? "تم تسليم الامتحان - فيديو الشرح متاح الآن"
+                                  : "سلّم الامتحان أولًا لفتح فيديو المحاضرة التاسعة"}
+                            </p>
+                          </div>
+                          {isSecondLecture9ExamCompleted && <FaCheckCircle className="course-content-completed-icon" />}
+                        </button>
+                      )}
+
+                      {/* امتحان المحاضرة العاشرة - تانية ثانوي: يظهر قبل فيديو الشرح */}
+                      {isSecondTenthLesson && hasExam1 && (
+                        <button
+                          type="button"
+                          className={`course-content-card exam-card ${unlocked ? "available" : "locked"}`}
+                          disabled={!unlocked}
+                          onClick={() => onOpenExam?.(lesson, lesson.exam1Key || "secondLecture10Exam")}
+                          style={{ width: "100%", marginBottom: "14px" }}
+                        >
+                          <div className="course-content-card-icon">
+                            {isSecondLecture10ExamCompleted ? <FaCheckCircle /> : unlocked ? <FaClipboardCheck /> : <FaLock />}
+                          </div>
+                          <div className="course-content-card-info">
+                            <h3>{lesson.exam1Title || "امتحان المحاضرة العاشرة"}</h3>
+                            <p>
+                              {!unlocked
+                                ? "فعّل الكورس أو المحاضرة أولًا لفتح الامتحان"
+                                : isSecondLecture10ExamCompleted
+                                  ? "تم تسليم الامتحان - فيديو الشرح متاح الآن"
+                                  : "سلّم الامتحان أولًا لفتح فيديو المحاضرة العاشرة"}
+                            </p>
+                          </div>
+                          {isSecondLecture10ExamCompleted && <FaCheckCircle className="course-content-completed-icon" />}
+                        </button>
+                      )}
+
                       {/* امتحان ما قبل المحاضرة الثامنة لتانية ثانوي: يظهر قبل فيديو الشرح */}
                       {isSecondEighthLesson && hasExam1 && (
                         <button
@@ -2449,7 +2521,13 @@ function CourseContent({
                                             : isSecondEighthLesson &&
                                                 !isSecondLecture8ExamCompleted
                                               ? "سلّم امتحان ما قبل المحاضرة الثامنة أولًا لفتح فيديو الشرح"
-                                              : isFirstSeventhLesson &&
+                                              : isSecondNinthLesson &&
+                                                  !isSecondLecture9ExamCompleted
+                                                ? "سلّم امتحان المحاضرة التاسعة أولًا لفتح فيديو الشرح"
+                                                : isSecondTenthLesson &&
+                                                    !isSecondLecture10ExamCompleted
+                                                  ? "سلّم امتحان المحاضرة العاشرة أولًا لفتح فيديو الشرح"
+                                                  : isFirstSeventhLesson &&
                                                   !isFirstLecture7ExamCompleted
                                                 ? "سلّم امتحان المحاضرة السابعة أولًا لفتح فيديو الشرح"
                                                 : isFirstEighthLesson &&
@@ -2907,6 +2985,8 @@ function CourseContent({
                         {hasExam1 &&
                           !isSecondSeventhLesson &&
                           !isSecondEighthLesson &&
+                          !isSecondNinthLesson &&
+                          !isSecondTenthLesson &&
                           !hideExam1InSourceLesson &&
                           !isFirstSixthLesson &&
                           !isFirstSeventhLesson &&
