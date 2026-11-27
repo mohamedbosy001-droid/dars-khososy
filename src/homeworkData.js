@@ -2488,6 +2488,20 @@ videoId: "g4oIr06pQjI",
     ],
   },
 
+  thirdLecture11Homework: {
+    id: "third-lecture-11-homework",
+    title: "تسليم واجب المحاضرة الحادية عشر (اسم المفعول)",
+    grade: "الثالث الثانوي",
+    questions: [2, 1, 2, 2, 1, 3, 1, 2, 0, 3, 0, 3, 3, 2, 1, 3, 1, 1, 1, 3, 3, 3, 1, 2, 1, 1, 0, 1, 3, 3, 0, 1].map((answer, index) => ({
+      id: `third-lecture-11-homework-q${index + 1}`,
+      number: index + 1,
+      type: "choice",
+      question: `السؤال ${index + 1} - اختر الإجابة من كتابك`,
+      options: ["أ", "ب", "ج", "د"],
+      correctAnswer: answer,
+    })),
+  },
+
 };
 
 export default homeworkData;

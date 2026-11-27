@@ -1583,6 +1583,38 @@ const SECOND_CENTER_LECTURE_11_VIDEO_ONLY = {
   questions: [],
 };
 
+/* =========================================================
+   واجب المحاضرة الحادية عشر (اسم المفعول) - تالتة ثانوي سنتر
+   لازم الطالب يسلم الواجب أولًا، وبعد التسليم يفتح فيديو الواجب
+========================================================= */
+
+const THIRD_CENTER_LECTURE_11_ANSWERS = [2, 1, 2, 2, 1, 3, 1, 2, 0, 3, 0, 3, 3, 2, 1, 3, 1, 1, 1, 3, 3, 3, 1, 2, 1, 1, 0, 1, 3, 3, 0, 1];
+
+const THIRD_CENTER_LECTURE_11_HOMEWORK = {
+  id: "third-center-lecture-11-homework",
+
+  title: "تسليم واجب المحاضرة الحادية عشر (اسم المفعول)",
+
+  grade: "الثالث الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoId: "yN4HIAmyAP0",
+
+  videoTitle: "ڤيديو واجب المحاضرة الحادية عشر اسم المفعول",
+
+  questions: THIRD_CENTER_LECTURE_11_ANSWERS.map((answer, index) => ({
+    id: `third-center-lecture-11-homework-q${index + 1}`,
+    number: index + 1,
+    type: "choice",
+    question: `السؤال ${index + 1} - اختر الإجابة من كتابك`,
+    options: ["أ", "ب", "ج", "د"],
+    correctAnswer: answer,
+  })),
+};
+
 const HOMEWORKS = [
   {
     id: "homework-1",
@@ -1723,6 +1755,8 @@ const HOMEWORKS = [
   FIRST_CENTER_BADI_MUBALAGHA_VIDEO_ONLY,
 
   SECOND_CENTER_LECTURE_11_VIDEO_ONLY,
+
+  THIRD_CENTER_LECTURE_11_HOMEWORK,
 
 ];
 
