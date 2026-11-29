@@ -148,6 +148,8 @@ const SECOND_LECTURE_9_EXAM_KEY = "secondLecture9Exam";
 const SECOND_LECTURE_9_EXAM_ID = "second-lecture-9-exam";
 const SECOND_LECTURE_10_EXAM_KEY = "secondLecture10Exam";
 const SECOND_LECTURE_10_EXAM_ID = "second-lecture-10-exam";
+const SECOND_LECTURE_11_EXAM_KEY = "secondLecture11Exam";
+const SECOND_LECTURE_11_EXAM_ID = "second-lecture-11-exam";
 
 /*
   ============================
@@ -717,6 +719,25 @@ const SECOND_SECONDARY_TENTH_LECTURE = {
   requiresPreviousExam: true,
   requiredExamId: SECOND_LECTURE_10_EXAM_ID,
   courseLectureKey: "second-secondary-lecture-10",
+};
+
+const SECOND_SECONDARY_ELEVENTH_LECTURE = {
+  id: "lesson-11",
+  title: "المحاضرة الحادية عشر شرح درس النعت الوحدة الثالثة",
+  description: "سلّم امتحان المحاضرة الحادية عشر أولًا لفتح فيديو المحاضرة، وبعد مشاهدة 30% يفتح فيديو الواجب.",
+  youtubeUrl: "https://youtu.be/30cb3MnZv_A?si=LmZWnkCR9RDiPVD-",
+  videoUrl: "https://youtu.be/30cb3MnZv_A?si=LmZWnkCR9RDiPVD-",
+  videoTitle: "المحاضرة الحادية عشر شرح درس النعت الوحدة الثالثة",
+  exam1: true,
+  exam1Key: SECOND_LECTURE_11_EXAM_KEY,
+  exam1Title: "امتحان المحاضرة الحادية عشر",
+  requiresPreviousExam: true,
+  requiredExamId: SECOND_LECTURE_11_EXAM_ID,
+  homeworkEnabled: true,
+  homeworkVideoOnly: true,
+  homeworkTitle: "فيديو واجب المحاضرة الحادية عشر",
+  homeworkVideoUrl: "https://youtu.be/mj3K9fMrmpE?si=DxSkKQjh99_fQcn5",
+  courseLectureKey: "second-secondary-lecture-11",
 };
 
 /*
@@ -1742,6 +1763,10 @@ function AllCourses({
             ...SECOND_SECONDARY_TENTH_LECTURE,
             courseLectureKey: "second-secondary-lecture-10",
           },
+          {
+            ...SECOND_SECONDARY_ELEVENTH_LECTURE,
+            courseLectureKey: "second-secondary-lecture-11",
+          },
         ],
       };
     }
@@ -1892,6 +1917,10 @@ function AllCourses({
         const tenthSecondLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-10" || lesson?.courseLectureKey === "second-secondary-lecture-10");
         if (tenthSecondLessonIndex >= 0) lessons[tenthSecondLessonIndex] = { ...lessons[tenthSecondLessonIndex], ...SECOND_SECONDARY_TENTH_LECTURE, courseLectureKey: "second-secondary-lecture-10" };
         else lessons.push({ ...SECOND_SECONDARY_TENTH_LECTURE, courseLectureKey: "second-secondary-lecture-10" });
+
+        const eleventhSecondLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-11" || lesson?.courseLectureKey === "second-secondary-lecture-11");
+        if (eleventhSecondLessonIndex >= 0) lessons[eleventhSecondLessonIndex] = { ...lessons[eleventhSecondLessonIndex], ...SECOND_SECONDARY_ELEVENTH_LECTURE, courseLectureKey: "second-secondary-lecture-11" };
+        else lessons.push({ ...SECOND_SECONDARY_ELEVENTH_LECTURE, courseLectureKey: "second-secondary-lecture-11" });
       }
 
       // مراجعة أكتوبر: فيديو فقط في كورس الشهر الثاني وكورس الترم.
@@ -2777,6 +2806,10 @@ function AllCourses({
                     {
                       ...SECOND_SECONDARY_TENTH_LECTURE,
                       courseLectureKey: "second-secondary-lecture-10",
+                    },
+                    {
+                      ...SECOND_SECONDARY_ELEVENTH_LECTURE,
+                      courseLectureKey: "second-secondary-lecture-11",
                     },
                   ],
                 };
@@ -5201,6 +5234,11 @@ function AllCourses({
         lesson.id === "lesson-10"
       ) {
         window.alert("سلّم امتحان المحاضرة العاشرة أولًا لفتح فيديو المحاضرة.");
+      } else if (
+        ["second-month-3-course", "second-term-course"].includes(course.id) &&
+        lesson.id === "lesson-11"
+      ) {
+        window.alert("سلّم امتحان المحاضرة الحادية عشر أولًا لفتح فيديو المحاضرة.");
       } else {
         window.alert(
           "سلّم الامتحان السابق أولًا لفتح فيديو المحاضرة."
@@ -6823,6 +6861,10 @@ function AllCourses({
       ["second-month-3-course", "second-term-course"].includes(course.id) &&
       (finalExamKey === SECOND_LECTURE_10_EXAM_KEY || examKey === SECOND_LECTURE_10_EXAM_KEY);
 
+    const isSecondLectureElevenExam =
+      ["second-month-3-course", "second-term-course"].includes(course.id) &&
+      (finalExamKey === SECOND_LECTURE_11_EXAM_KEY || examKey === SECOND_LECTURE_11_EXAM_KEY);
+
     const isThirdLectureNineExam =
       ["third-month-3-course", "third-term-course"].includes(course.id) &&
       (finalExamKey === THIRD_LECTURE_9_EXAM_KEY || examKey === THIRD_LECTURE_9_EXAM_KEY);
@@ -7060,7 +7102,7 @@ function AllCourses({
       // امتحان المحاضرة التاسعة لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
     } else if (isThirdLectureElevenExam) {
       // امتحان المحاضرة الحادية عشر لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
-    } else if (isSecondLectureNineExam || isSecondLectureTenExam) {
+    } else if (isSecondLectureNineExam || isSecondLectureTenExam || isSecondLectureElevenExam) {
       // امتحانا المحاضرتين التاسعة والعاشرة لتانية ثانوي يفتحان قبل المحاضرة ولا يتطلبان مشاهدتها.
     } else if (
       isThirdLectureFiveExam
@@ -8109,6 +8151,9 @@ function AllCourses({
           )}
           isSecondLecture10ExamCompleted={isExamCompleted(
             SECOND_LECTURE_10_EXAM_ID
+          )}
+          isSecondLecture11ExamCompleted={isExamCompleted(
+            SECOND_LECTURE_11_EXAM_ID
           )}
           isSecondComprehensiveExamCompleted={
             isExamCompleted("secondMonthComprehensiveExam") ||

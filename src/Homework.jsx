@@ -1615,6 +1615,29 @@ const THIRD_CENTER_LECTURE_11_HOMEWORK = {
   })),
 };
 
+/* =========================================================
+   واجب المحاضرة الثانية عشرة درس النعت - تانية ثانوي سنتر
+   فيديو فقط
+========================================================= */
+
+const SECOND_CENTER_LECTURE_12_VIDEO_ONLY = {
+  id: "second-center-lecture-12-video-only",
+
+  title: "واجب المحاضرة الثانية عشرة درس النعت",
+
+  grade: "الثاني الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoOnly: true,
+
+  videoId: "lko4lZZvejw",
+
+  questions: [],
+};
+
 const HOMEWORKS = [
   {
     id: "homework-1",
@@ -1757,6 +1780,8 @@ const HOMEWORKS = [
   SECOND_CENTER_LECTURE_11_VIDEO_ONLY,
 
   THIRD_CENTER_LECTURE_11_HOMEWORK,
+
+  SECOND_CENTER_LECTURE_12_VIDEO_ONLY,
 
 ];
 
