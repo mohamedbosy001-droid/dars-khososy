@@ -1638,6 +1638,69 @@ const SECOND_CENTER_LECTURE_12_VIDEO_ONLY = {
   questions: [],
 };
 
+/* =========================================================
+   واجب المحاضرة الثانية عشر (المصادر + اسم المرة + اسم الهيئة) - تالتة ثانوي سنتر
+   ثلاثة أجزاء: الواجب، تدريبات على المصادر، المحاضرة الخامسة عشر (نهاية الثانية)
+   الأسئلة الملغية = null
+   لازم الطالب يسلم الواجب أولًا، وبعد التسليم يفتح فيديو الواجب
+========================================================= */
+
+const THIRD_CENTER_LECTURE_12_PART_1_ANSWERS = [0, 1, 2, 3, 2, 1, 2, 2, 0, 1, 2, 0, 1, 1, 3, 1, 2, 2, 2, 2, 1, 2, 2, 1, 0, 2, 1, null, 3, 2, 0, 3];
+
+const THIRD_CENTER_LECTURE_12_PART_2_ANSWERS = [0, 0, 1, 0, 2, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 2, 2, 1, 0, 0, 1, 3, 0, 3, 3, 0, 2, 2, 2, 0, 0];
+
+const THIRD_CENTER_LECTURE_12_PART_3_ANSWERS = [0, 2, 3, 3, 3, 3, 0, 2, 2, 3, 1, 2, 3, 1, null, 2, 2, 1, 3, 2, 0, 0, 3, 1, 1, 3, 3, 3, 3, 3, 3, 3, 0, 2, 2, 3, 2];
+
+const THIRD_CENTER_LECTURE_12_HOMEWORK = {
+  id: "third-center-lecture-12-homework",
+
+  title: "تسليم واجب المحاضرة الثانية عشر (المصادر + اسم المرة + اسم الهيئة)",
+
+  grade: "الثالث الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoId: "z5YBVZiHEPM",
+
+  videoTitle: "واجب المصادر واسم المرة واسم الهيئة",
+
+  questions: [
+    ...THIRD_CENTER_LECTURE_12_PART_1_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-12-homework-p1-q${index + 1}`,
+      number: index + 1,
+      type: "choice",
+      question: `السؤال ${index + 1} - اختر الإجابة من كتابك`,
+      options: ["أ", "ب", "ج", "د"],
+      cancelled: answer === null,
+      correctAnswer: answer,
+    })),
+    ...THIRD_CENTER_LECTURE_12_PART_2_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-12-homework-p2-q${index + 1}`,
+      number: THIRD_CENTER_LECTURE_12_PART_1_ANSWERS.length + index + 1,
+      type: "choice",
+      question: `تدريبات على المصادر - السؤال ${index + 1} - اختر الإجابة من كتابك`,
+      options: ["أ", "ب", "ج", "د"],
+      cancelled: answer === null,
+      correctAnswer: answer,
+    })),
+    ...THIRD_CENTER_LECTURE_12_PART_3_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-12-homework-p3-q${index + 1}`,
+      number:
+        THIRD_CENTER_LECTURE_12_PART_1_ANSWERS.length +
+        THIRD_CENTER_LECTURE_12_PART_2_ANSWERS.length +
+        index +
+        1,
+      type: "choice",
+      question: `المحاضرة الخامسة عشر (نهاية الثانية) - السؤال ${index + 1} - اختر الإجابة من كتابك`,
+      options: ["أ", "ب", "ج", "د"],
+      cancelled: answer === null,
+      correctAnswer: answer,
+    })),
+  ],
+};
+
 const HOMEWORKS = [
   {
     id: "homework-1",
@@ -1782,6 +1845,8 @@ const HOMEWORKS = [
   THIRD_CENTER_LECTURE_11_HOMEWORK,
 
   SECOND_CENTER_LECTURE_12_VIDEO_ONLY,
+
+  THIRD_CENTER_LECTURE_12_HOMEWORK,
 
 ];
 
