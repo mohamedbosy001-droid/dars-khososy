@@ -1701,6 +1701,29 @@ const THIRD_CENTER_LECTURE_12_HOMEWORK = {
   ],
 };
 
+/* =========================================================
+   فيديو واجب اسم المفعول - أولى ثانوي سنتر
+   فيديو فقط
+========================================================= */
+
+const FIRST_CENTER_ISM_MAFOOL_VIDEO_ONLY = {
+  id: "first-center-ism-mafool-video-only",
+
+  title: "فيديو واجب اسم المفعول",
+
+  grade: "الأول الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoOnly: true,
+
+  videoId: "qpNq9SN03GY",
+
+  questions: [],
+};
+
 const HOMEWORKS = [
   {
     id: "homework-1",
@@ -1847,6 +1870,8 @@ const HOMEWORKS = [
   SECOND_CENTER_LECTURE_12_VIDEO_ONLY,
 
   THIRD_CENTER_LECTURE_12_HOMEWORK,
+
+  FIRST_CENTER_ISM_MAFOOL_VIDEO_ONLY,
 
 ];
 
