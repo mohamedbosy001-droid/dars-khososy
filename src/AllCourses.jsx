@@ -451,6 +451,21 @@ const FIRST_SECONDARY_NINTH_LECTURE = {
   courseLectureKey: "first-secondary-lecture-9",
 };
 
+const FIRST_SECONDARY_TENTH_LECTURE = {
+  id: "lesson-10",
+  title: "المحاضرة العاشرة اسم المفعول وحل تدريبات",
+  description: "",
+  youtubeUrl: "https://youtu.be/D51WarSOKfo?si=YmJDn2avJw7ltP5d",
+  videoUrl: "https://youtu.be/D51WarSOKfo?si=YmJDn2avJw7ltP5d",
+  videoTitle: "المحاضرة العاشرة اسم المفعول وحل تدريبات",
+  exam1: false,
+  exam1Key: "",
+  exam1Title: "",
+  homeworkEnabled: false,
+  homeworkKey: "",
+  courseLectureKey: "first-secondary-lecture-10",
+};
+
 /*
   مراجعة شهر نوفمبر - أولى ثانوي
   فيديو المراجعة، وتحته مباشرة الملزمة (ملف PDF)
@@ -1538,6 +1553,10 @@ function AllCourses({
             courseLectureKey: "first-secondary-lecture-9",
           },
           {
+            ...FIRST_SECONDARY_TENTH_LECTURE,
+            courseLectureKey: "first-secondary-lecture-10",
+          },
+          {
             ...FIRST_NOVEMBER_REVIEW_VIDEO,
           },
           {
@@ -1689,6 +1708,11 @@ function AllCourses({
         const ninthFirstLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-9" || lesson?.courseLectureKey === "first-secondary-lecture-9");
         if (ninthFirstLessonIndex >= 0) lessons[ninthFirstLessonIndex] = { ...lessons[ninthFirstLessonIndex], ...FIRST_SECONDARY_NINTH_LECTURE, courseLectureKey: "first-secondary-lecture-9" };
         else lessons.push({ ...FIRST_SECONDARY_NINTH_LECTURE, courseLectureKey: "first-secondary-lecture-9" });
+
+        // المحاضرة العاشرة تظهر أيضًا داخل كورس الترم الأول لأولى ثانوي.
+        const tenthFirstLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-10" || lesson?.courseLectureKey === "first-secondary-lecture-10");
+        if (tenthFirstLessonIndex >= 0) lessons[tenthFirstLessonIndex] = { ...lessons[tenthFirstLessonIndex], ...FIRST_SECONDARY_TENTH_LECTURE, courseLectureKey: "first-secondary-lecture-10" };
+        else lessons.push({ ...FIRST_SECONDARY_TENTH_LECTURE, courseLectureKey: "first-secondary-lecture-10" });
       }
 
       // مراجعة شهر أكتوبر - فيديو فقط بدون امتحان أو واجب
@@ -2728,6 +2752,10 @@ function AllCourses({
                     {
                       ...FIRST_SECONDARY_NINTH_LECTURE,
                       courseLectureKey: "first-secondary-lecture-9",
+                    },
+                    {
+                      ...FIRST_SECONDARY_TENTH_LECTURE,
+                      courseLectureKey: "first-secondary-lecture-10",
                     },
                     {
                       ...FIRST_NOVEMBER_REVIEW_VIDEO,
