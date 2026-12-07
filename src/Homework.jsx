@@ -1724,6 +1724,29 @@ const FIRST_CENTER_ISM_MAFOOL_VIDEO_ONLY = {
   questions: [],
 };
 
+/* =========================================================
+   فيديو واجب المحاضرة الثالثة عشرة البدل وقصة عودة الروح - تانية ثانوي سنتر
+   فيديو فقط
+========================================================= */
+
+const SECOND_CENTER_LECTURE_13_VIDEO_ONLY = {
+  id: "second-center-lecture-13-video-only",
+
+  title: "فيديو واجب المحاضرة الثالثة عشرة البدل وقصة عودة الروح",
+
+  grade: "الثاني الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoOnly: true,
+
+  videoId: "Uybp9z2_Ge8",
+
+  questions: [],
+};
+
 const HOMEWORKS = [
   {
     id: "homework-1",
@@ -1872,6 +1895,8 @@ const HOMEWORKS = [
   THIRD_CENTER_LECTURE_12_HOMEWORK,
 
   FIRST_CENTER_ISM_MAFOOL_VIDEO_ONLY,
+
+  SECOND_CENTER_LECTURE_13_VIDEO_ONLY,
 
 ];
 
