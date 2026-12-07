@@ -2502,6 +2502,1316 @@ videoId: "g4oIr06pQjI",
     })),
   },
 
+  thirdLecture12Homework: {
+    id: "third-lecture-12-homework",
+    title: "تسليم واجب المحاضرة الثانية عشر (المصادر + اسم المرة + اسم الهيئة)",
+    grade: "الثالث الثانوي",
+    questions: [
+      {
+            "id": "third-lecture-12-homework-q1",
+            "number": 1,
+            "type": "choice",
+            "question": "السؤال 1 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q2",
+            "number": 2,
+            "type": "choice",
+            "question": "السؤال 2 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q3",
+            "number": 3,
+            "type": "choice",
+            "question": "السؤال 3 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q4",
+            "number": 4,
+            "type": "choice",
+            "question": "السؤال 4 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q5",
+            "number": 5,
+            "type": "choice",
+            "question": "السؤال 5 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q6",
+            "number": 6,
+            "type": "choice",
+            "question": "السؤال 6 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q7",
+            "number": 7,
+            "type": "choice",
+            "question": "السؤال 7 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q8",
+            "number": 8,
+            "type": "choice",
+            "question": "السؤال 8 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q9",
+            "number": 9,
+            "type": "choice",
+            "question": "السؤال 9 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q10",
+            "number": 10,
+            "type": "choice",
+            "question": "السؤال 10 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q11",
+            "number": 11,
+            "type": "choice",
+            "question": "السؤال 11 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q12",
+            "number": 12,
+            "type": "choice",
+            "question": "السؤال 12 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q13",
+            "number": 13,
+            "type": "choice",
+            "question": "السؤال 13 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q14",
+            "number": 14,
+            "type": "choice",
+            "question": "السؤال 14 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q15",
+            "number": 15,
+            "type": "choice",
+            "question": "السؤال 15 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q16",
+            "number": 16,
+            "type": "choice",
+            "question": "السؤال 16 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q17",
+            "number": 17,
+            "type": "choice",
+            "question": "السؤال 17 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q18",
+            "number": 18,
+            "type": "choice",
+            "question": "السؤال 18 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q19",
+            "number": 19,
+            "type": "choice",
+            "question": "السؤال 19 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q20",
+            "number": 20,
+            "type": "choice",
+            "question": "السؤال 20 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q21",
+            "number": 21,
+            "type": "choice",
+            "question": "السؤال 21 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q22",
+            "number": 22,
+            "type": "choice",
+            "question": "السؤال 22 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q23",
+            "number": 23,
+            "type": "choice",
+            "question": "السؤال 23 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q24",
+            "number": 24,
+            "type": "choice",
+            "question": "السؤال 24 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q25",
+            "number": 25,
+            "type": "choice",
+            "question": "السؤال 25 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q26",
+            "number": 26,
+            "type": "choice",
+            "question": "السؤال 26 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q27",
+            "number": 27,
+            "type": "choice",
+            "question": "السؤال 27 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q28",
+            "number": 28,
+            "type": "choice",
+            "question": "السؤال 28 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "cancelled": true,
+            "correctAnswer": null
+      },
+      {
+            "id": "third-lecture-12-homework-q29",
+            "number": 29,
+            "type": "choice",
+            "question": "السؤال 29 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q30",
+            "number": 30,
+            "type": "choice",
+            "question": "السؤال 30 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q31",
+            "number": 31,
+            "type": "choice",
+            "question": "السؤال 31 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q32",
+            "number": 32,
+            "type": "choice",
+            "question": "السؤال 32 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q33",
+            "number": 33,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 1 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q34",
+            "number": 34,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 2 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q35",
+            "number": 35,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 3 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q36",
+            "number": 36,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 4 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q37",
+            "number": 37,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 5 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q38",
+            "number": 38,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 6 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q39",
+            "number": 39,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 7 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q40",
+            "number": 40,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 8 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q41",
+            "number": 41,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 9 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q42",
+            "number": 42,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 10 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q43",
+            "number": 43,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 11 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q44",
+            "number": 44,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 12 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q45",
+            "number": 45,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 13 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q46",
+            "number": 46,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 14 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q47",
+            "number": 47,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 15 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q48",
+            "number": 48,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 16 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q49",
+            "number": 49,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 17 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q50",
+            "number": 50,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 18 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q51",
+            "number": 51,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 19 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q52",
+            "number": 52,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 20 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q53",
+            "number": 53,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 21 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q54",
+            "number": 54,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 22 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q55",
+            "number": 55,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 23 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q56",
+            "number": 56,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 24 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q57",
+            "number": 57,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 25 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q58",
+            "number": 58,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 26 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q59",
+            "number": 59,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 27 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q60",
+            "number": 60,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 28 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q61",
+            "number": 61,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 29 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q62",
+            "number": 62,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 30 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q63",
+            "number": 63,
+            "type": "choice",
+            "question": "تدريبات على المصادر - السؤال 31 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q64",
+            "number": 64,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 1 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q65",
+            "number": 65,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 2 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q66",
+            "number": 66,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 3 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q67",
+            "number": 67,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 4 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q68",
+            "number": 68,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 5 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q69",
+            "number": 69,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 6 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q70",
+            "number": 70,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 7 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q71",
+            "number": 71,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 8 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q72",
+            "number": 72,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 9 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q73",
+            "number": 73,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 10 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q74",
+            "number": 74,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 11 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q75",
+            "number": 75,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 12 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q76",
+            "number": 76,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 13 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q77",
+            "number": 77,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 14 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q78",
+            "number": 78,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 15 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "cancelled": true,
+            "correctAnswer": null
+      },
+      {
+            "id": "third-lecture-12-homework-q79",
+            "number": 79,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 16 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q80",
+            "number": 80,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 17 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q81",
+            "number": 81,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 18 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q82",
+            "number": 82,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 19 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q83",
+            "number": 83,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 20 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q84",
+            "number": 84,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 21 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q85",
+            "number": 85,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 22 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q86",
+            "number": 86,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 23 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q87",
+            "number": 87,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 24 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q88",
+            "number": 88,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 25 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-12-homework-q89",
+            "number": 89,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 26 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q90",
+            "number": 90,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 27 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q91",
+            "number": 91,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 28 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q92",
+            "number": 92,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 29 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q93",
+            "number": 93,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 30 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q94",
+            "number": 94,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 31 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q95",
+            "number": 95,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 32 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q96",
+            "number": 96,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 33 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-12-homework-q97",
+            "number": 97,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 34 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q98",
+            "number": 98,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 35 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-12-homework-q99",
+            "number": 99,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 36 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-12-homework-q100",
+            "number": 100,
+            "type": "choice",
+            "question": "المحاضرة الخامسة عشر (نهاية الثانية) - السؤال 37 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      }
+],
+  },
+
 };
 
 export default homeworkData;

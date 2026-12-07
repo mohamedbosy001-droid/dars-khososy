@@ -103,6 +103,7 @@ function CourseContent({
   isThirdLecture8ExamCompleted = false,
   isThirdLecture9ExamCompleted = false,
   isThirdLecture11ExamCompleted = false,
+  isThirdLecture12ExamCompleted = false,
   isThirdComprehensiveExamCompleted = false,
   isCenterStudent = false,
 
@@ -360,7 +361,11 @@ function CourseContent({
     const eighthLessonItem = ordered.find(isEighthLessonItem);
     const ninthLessonItem = ordered.find(isNinthLessonItem);
     const tenthLessonItem = ordered.find(isTenthLessonItem);
+    const isTwelfthLessonItem = (lesson) =>
+      lesson?.id === "lesson-12" || lesson?.courseLectureKey === "third-lecture-12";
+
     const eleventhLessonItem = ordered.find(isEleventhLessonItem);
+    const twelfthLessonItem = ordered.find(isTwelfthLessonItem);
     const octoberReviewItem = ordered.find(isOctoberReviewItem);
     const finalOrdered = ordered.filter(
       (lesson) =>
@@ -368,6 +373,7 @@ function CourseContent({
         !isNinthLessonItem(lesson) &&
         !isTenthLessonItem(lesson) &&
         !isEleventhLessonItem(lesson) &&
+        !isTwelfthLessonItem(lesson) &&
         !isOctoberReviewItem(lesson)
     );
 
@@ -431,6 +437,24 @@ function CourseContent({
                 ? seventhPos + 1
                 : finalOrdered.length;
       finalOrdered.splice(eleventhPos, 0, eleventhLessonItem);
+    }
+
+    if (twelfthLessonItem) {
+      const eleventhIdx = finalOrdered.findIndex(isEleventhLessonItem);
+      const tenthIdx = finalOrdered.findIndex(isTenthLessonItem);
+      const ninthIdx = finalOrdered.findIndex(isNinthLessonItem);
+      const eighthIdx = finalOrdered.findIndex(isEighthLessonItem);
+      const twelfthPos =
+        eleventhIdx >= 0
+          ? eleventhIdx + 1
+          : tenthIdx >= 0
+            ? tenthIdx + 1
+            : ninthIdx >= 0
+              ? ninthIdx + 1
+              : eighthIdx >= 0
+                ? eighthIdx + 1
+                : finalOrdered.length;
+      finalOrdered.splice(twelfthPos, 0, twelfthLessonItem);
     }
 
     if (octoberReviewItem) finalOrdered.push(octoberReviewItem);
@@ -896,6 +920,10 @@ function CourseContent({
                 ["third-month-3-course", "third-term-course"].includes(course?.id) &&
                 (lesson.id === "lesson-11" || lesson.courseLectureKey === "third-lecture-11");
 
+              const isThirdTwelfthLesson =
+                ["third-month-3-course", "third-term-course"].includes(course?.id) &&
+                (lesson.id === "lesson-12" || lesson.courseLectureKey === "third-lecture-12");
+
               // مراجعة أكتوبر تفتح مباشرة بدون امتحانات أو واجبات سابقة.
               const isOctoberReviewLesson =
                 lesson?.id === "october-review" ||
@@ -943,7 +971,8 @@ function CourseContent({
                     !isThirdSixthLesson &&
                     !isThirdEighthLesson &&
                     !isThirdNinthLesson &&
-                    !isThirdEleventhLesson
+                    !isThirdEleventhLesson &&
+                    !isThirdTwelfthLesson
                   ) ||
                   (
                     isFirstSecondLesson &&
@@ -1045,6 +1074,10 @@ function CourseContent({
                   (
                     isThirdEleventhLesson &&
                     isThirdLecture11ExamCompleted
+                  ) ||
+                  (
+                    isThirdTwelfthLesson &&
+                    isThirdLecture12ExamCompleted
                   )
                   )
                 );
@@ -1237,6 +1270,7 @@ function CourseContent({
                 !isThirdNinthLesson &&
                 !isThirdTenthLesson &&
                 !isThirdEleventhLesson &&
+                !isThirdTwelfthLesson &&
                 !isSecondLectureFiveSixCourse &&
                 (isThirdSecondaryCourse &&
                   lesson.id !== "lesson-6" &&
@@ -1257,6 +1291,7 @@ function CourseContent({
                 !isThirdNinthLesson &&
                 !isThirdTenthLesson &&
                 !isThirdEleventhLesson &&
+                !isThirdTwelfthLesson &&
                 (                isThirdSecondaryCourse &&
                 lesson.id !== "lesson-6" &&
                 lessonIndex === 2 &&
@@ -1276,6 +1311,7 @@ function CourseContent({
                 !isThirdNinthLesson &&
                 !isThirdTenthLesson &&
                 !isThirdEleventhLesson &&
+                !isThirdTwelfthLesson &&
                 (                isThirdSecondaryCourse &&
                 lesson.id !== "lesson-6" &&
                 lessonIndex === 3 &&
@@ -1288,6 +1324,7 @@ function CourseContent({
                 !isThirdNinthLesson &&
                 !isThirdTenthLesson &&
                 !isThirdEleventhLesson &&
+                !isThirdTwelfthLesson &&
                 (                isThirdSecondaryCourse &&
                 lesson.id !== "lesson-6" &&
                 lesson.id ===
@@ -1346,6 +1383,7 @@ function CourseContent({
                 !isThirdNinthLesson &&
                 !isThirdTenthLesson &&
                 !isThirdEleventhLesson &&
+                !isThirdTwelfthLesson &&
                 (                isThirdSecondaryCourse &&
                 lesson.id === "lesson-6");
 
@@ -1775,6 +1813,32 @@ function CourseContent({
                             </p>
                           </div>
                           {isFirstLecture7ExamCompleted && <FaCheckCircle className="course-content-completed-icon" />}
+                        </button>
+                      )}
+
+                      {/* امتحان المحاضرة الثانية عشرة - تالتة ثانوي: يظهر قبل فيديو الشرح */}
+                      {isThirdTwelfthLesson && (
+                        <button
+                          type="button"
+                          className={`course-content-card exam-card ${unlocked ? "available" : "locked"}`}
+                          disabled={!unlocked}
+                          onClick={() => onOpenExam?.(lesson, lesson.entryExamKey || "thirdLecture12Exam")}
+                          style={{ width: "100%", marginBottom: "14px" }}
+                        >
+                          <div className="course-content-card-icon">
+                            {unlocked ? (isThirdLecture12ExamCompleted ? <FaCheckCircle /> : <FaClipboardCheck />) : <FaLock />}
+                          </div>
+                          <div className="course-content-card-info">
+                            <h3>{lesson.entryExamTitle || "امتحان المحاضرة الثانية عشرة"}</h3>
+                            <p>
+                              {!unlocked
+                                ? "فعّل المحاضرة الثانية عشرة بالكود أولًا"
+                                : isThirdLecture12ExamCompleted
+                                  ? "تم تسليم الامتحان - فيديو الشرح متاح الآن"
+                                  : "سلّم الامتحان أولًا لفتح فيديو المحاضرة الثانية عشرة"}
+                            </p>
+                          </div>
+                          {isThirdLecture12ExamCompleted && <FaCheckCircle className="course-content-completed-icon" />}
                         </button>
                       )}
 
@@ -2647,6 +2711,9 @@ function CourseContent({
                                                     : isThirdEleventhLesson &&
                                                       !isThirdLecture11ExamCompleted
                                                     ? "سلّم امتحان المحاضرة الحادية عشر أولًا لفتح فيديو الشرح"
+                                                    : isThirdTwelfthLesson &&
+                                                      !isThirdLecture12ExamCompleted
+                                                    ? "سلّم امتحان المحاضرة الثانية عشرة أولًا لفتح فيديو الشرح"
                                                     : isThirdSecondLesson &&
                                             !isThirdLecture1ExamCompleted
                                           ? "سلّم امتحان المحاضرة الأولى أولًا لفتح الفيديو"

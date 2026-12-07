@@ -188,6 +188,8 @@ const THIRD_LECTURE_9_EXAM_KEY = "thirdLecture9Exam";
 const THIRD_LECTURE_9_EXAM_ID = "third-lecture-9-exam";
 const THIRD_LECTURE_11_EXAM_KEY = "thirdLecture11Exam";
 const THIRD_LECTURE_11_EXAM_ID = "third-lecture-11-exam";
+const THIRD_LECTURE_12_EXAM_KEY = "thirdLecture12Exam";
+const THIRD_LECTURE_12_EXAM_ID = "third-lecture-12-exam";
 
 /*
   الكورسات المجانية القديمة تظل موجودة في الكود/Firestore
@@ -1069,6 +1071,29 @@ const THIRD_ELEVENTH_LECTURE = {
   entryExamKey: THIRD_LECTURE_11_EXAM_KEY,
   entryExamTitle: "امتحان المحاضرة الحادية عشر",
   courseLectureKey: "third-lecture-11",
+};
+
+const THIRD_TWELFTH_LECTURE = {
+  id: "lesson-12",
+  title: "المحاضرة الثانية عشرة المصادر واسم المرة واسم الهيئة",
+  description: "سلّم امتحان المحاضرة الثانية عشرة أولًا لفتح فيديو المحاضرة، وشاهد 30% من المحاضرة لفتح الواجب، وبعد تسليم الواجب يفتح فيديو حل الواجب.",
+  youtubeUrl: "https://youtu.be/DdqNgrl3s8M?si=k6n2D1qz27q-MwQf",
+  videoUrl: "https://youtu.be/DdqNgrl3s8M?si=k6n2D1qz27q-MwQf",
+  videoTitle: "المحاضرة الثانية عشرة المصادر واسم المرة واسم الهيئة",
+  exam1: false,
+  exam1Key: "",
+  exam1Title: "",
+  homeworkEnabled: true,
+  homeworkKey: "thirdLecture12Homework",
+  homeworkTitle: "تسليم واجب المحاضرة الثانية عشر (المصادر + اسم المرة + اسم الهيئة)",
+  homeworkSolutionUrl: "https://youtu.be/z5YBVZiHEPM",
+  solutionVideoUrl: "https://youtu.be/z5YBVZiHEPM",
+  homeworkSolutionTitle: "واجب المصادر واسم المرة واسم الهيئة",
+  requiresPreviousExam: true,
+  requiredExamId: THIRD_LECTURE_12_EXAM_ID,
+  entryExamKey: THIRD_LECTURE_12_EXAM_KEY,
+  entryExamTitle: "امتحان المحاضرة الثانية عشر",
+  courseLectureKey: "third-lecture-12",
 };
 
 function renderUnderlinedQuestionText(text) {
@@ -2025,6 +2050,10 @@ function AllCourses({
             ...THIRD_ELEVENTH_LECTURE,
             courseLectureKey: "third-lecture-11",
           },
+          {
+            ...THIRD_TWELFTH_LECTURE,
+            courseLectureKey: "third-lecture-12",
+          },
         ],
       };
     }
@@ -2306,6 +2335,11 @@ function AllCourses({
       if (eleventhThirdLessonIndex >= 0) lessons[eleventhThirdLessonIndex] = { ...lessons[eleventhThirdLessonIndex], ...THIRD_ELEVENTH_LECTURE, courseLectureKey: "third-lecture-11" };
       else lessons.push({ ...THIRD_ELEVENTH_LECTURE, courseLectureKey: "third-lecture-11" });
 
+      // المحاضرة الثانية عشرة: امتحان أولًا، ثم الفيديو، ثم واجب بعد 30% ثم فيديو الواجب بعد التسليم
+      const twelfthThirdLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-12" || lesson?.courseLectureKey === "third-lecture-12");
+      if (twelfthThirdLessonIndex >= 0) lessons[twelfthThirdLessonIndex] = { ...lessons[twelfthThirdLessonIndex], ...THIRD_TWELFTH_LECTURE, courseLectureKey: "third-lecture-12" };
+      else lessons.push({ ...THIRD_TWELFTH_LECTURE, courseLectureKey: "third-lecture-12" });
+
       // مراجعة شهر أكتوبر: تفتح مباشرة دون امتحان أو واجب.
       const octoberReviewIndex = lessons.findIndex(
         (lesson) =>
@@ -2334,7 +2368,7 @@ function AllCourses({
       }
 
       // المحاضرات الثامنة ثم التاسعة ثم العاشرة تكون دائمًا آخر عناصر الكورس.
-      for (const lectureNumber of ["8", "9", "10", "11"]) {
+      for (const lectureNumber of ["8", "9", "10", "11", "12"]) {
         const lastIndex = lessons.findIndex((lesson) => lesson?.id === `lesson-${lectureNumber}` || lesson?.courseLectureKey === `third-lecture-${lectureNumber}`);
         if (lastIndex >= 0 && lastIndex !== lessons.length - 1) {
           const [movedLesson] = lessons.splice(lastIndex, 1);
@@ -3471,7 +3505,9 @@ function AllCourses({
         lesson.id === "lesson-10" ||
         lesson.courseLectureKey === "third-lecture-10" ||
         lesson.id === "lesson-11" ||
-        lesson.courseLectureKey === "third-lecture-11"
+        lesson.courseLectureKey === "third-lecture-11" ||
+        lesson.id === "lesson-12" ||
+        lesson.courseLectureKey === "third-lecture-12"
       ) &&
       hasComprehensiveCourseSubscription(course)
     ) {
@@ -5250,6 +5286,16 @@ function AllCourses({
       }
 
       /*
+        تالتة ثانوي - المحاضرة الثانية عشرة
+      */
+      else if (
+        ["third-month-3-course", "third-term-course"].includes(course.id) &&
+        lesson.id === "lesson-12"
+      ) {
+        window.alert("سلّم امتحان المحاضرة الثانية عشرة أولًا لفتح فيديو المحاضرة.");
+      }
+
+      /*
         تانية ثانوي - المحاضرتان التاسعة والعاشرة
       */
       else if (
@@ -6881,6 +6927,10 @@ function AllCourses({
       ["third-month-3-course", "third-term-course"].includes(course.id) &&
       (finalExamKey === THIRD_LECTURE_11_EXAM_KEY || examKey === THIRD_LECTURE_11_EXAM_KEY);
 
+    const isThirdLectureTwelveExam =
+      ["third-month-3-course", "third-term-course"].includes(course.id) &&
+      (finalExamKey === THIRD_LECTURE_12_EXAM_KEY || examKey === THIRD_LECTURE_12_EXAM_KEY);
+
     const isSecondLectureNineExam =
       ["second-month-3-course", "second-term-course"].includes(course.id) &&
       (finalExamKey === SECOND_LECTURE_9_EXAM_KEY || examKey === SECOND_LECTURE_9_EXAM_KEY);
@@ -7130,6 +7180,8 @@ function AllCourses({
       // امتحان المحاضرة التاسعة لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
     } else if (isThirdLectureElevenExam) {
       // امتحان المحاضرة الحادية عشر لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
+    } else if (isThirdLectureTwelveExam) {
+      // امتحان المحاضرة الثانية عشرة لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
     } else if (isSecondLectureNineExam || isSecondLectureTenExam || isSecondLectureElevenExam) {
       // امتحانا المحاضرتين التاسعة والعاشرة لتانية ثانوي يفتحان قبل المحاضرة ولا يتطلبان مشاهدتها.
     } else if (
@@ -8199,6 +8251,9 @@ function AllCourses({
           )}
           isThirdLecture11ExamCompleted={isExamCompleted(
             THIRD_LECTURE_11_EXAM_ID
+          )}
+          isThirdLecture12ExamCompleted={isExamCompleted(
+            THIRD_LECTURE_12_EXAM_ID
           )}
           isThirdComprehensiveExamCompleted={
             isExamCompleted("comprehensive-exam") ||
