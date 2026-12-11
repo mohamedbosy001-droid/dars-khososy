@@ -1747,6 +1747,126 @@ const SECOND_CENTER_LECTURE_13_VIDEO_ONLY = {
   questions: [],
 };
 
+/* =========================================================
+   واجب المحاضرة الأولى مكثف الأدب كامل + امتحان بالمواصفات الجديدة - أولى ثانوي سنتر
+   فيديو فقط
+========================================================= */
+
+const FIRST_CENTER_LECTURE_1_MUKATHAF_VIDEO_ONLY = {
+  id: "first-center-lecture-1-mukathaf-video-only",
+
+  title: "واجب المحاضرة الأولى مكثف الأدب كامل + امتحان بالمواصفات الجديدة",
+
+  grade: "الأول الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoOnly: true,
+
+  videoId: "zBDHvFA_5JI",
+
+  questions: [],
+};
+
+/* =========================================================
+   واجب المحاضرة الثالثة عشر - تالتة ثانوي سنتر
+   (اسم الزمان والمكان واسم الآلة + الفصل السابع والثامن قصة + بناء الأفعال للمجهول + الاسم الممدود)
+   لازم الطالب يسلم الواجب أولًا، وبعد التسليم يفتح فيديو الواجب
+========================================================= */
+
+const THIRD_CENTER_LECTURE_13_PART_1_ANSWERS = [0, 1, 2, 1, 1, 2, 3, 2, 1, 0, 2, 0, 1, 2, 1, 2, 3, 3, 0, 2, 2, 2, 3, 2, 0, 2, 2, 1, 2, 2, 0, 3];
+
+const THIRD_CENTER_LECTURE_13_STORY_7_ANSWERS = [
+  "التنوع",
+  "لأنه يعلم أن أخاه الأزهري قد حفظها وفهمها فأصبح عالما وظفر بهذه المكانة الممتازة في نفس أبويه وأخوته وأهل القرية جميعا",
+  "يؤكد أهمية الدراسة في الأزهر وأن ينال تقدير الأب والأم والقرية",
+  "الحزن لأن كاتب المحكمة الشرعية وقف أمام الفتى الأزهري حتى لا يخطب صلاة الجمعة",
+  "أنه منطقي في سرده للأحداث",
+];
+
+const THIRD_CENTER_LECTURE_13_STORY_8_ANSWERS = [
+  "منطقي في سرده للأحداث",
+  "كانوا يلاقون حفاوة في الريف على عكس العلماء في القاهرة",
+];
+
+const THIRD_CENTER_LECTURE_13_MAJHUL_ANSWERS = [0, 3, 3, 1, 0, 1, 3, 0, 3, 2, 2];
+
+const THIRD_CENTER_LECTURE_13_MAMDUD_ANSWERS = [3, 3, 3, 0, 0, 0, 3, 2, 3];
+
+const THIRD_CENTER_LECTURE_13_HOMEWORK = {
+  id: "third-center-lecture-13-homework",
+
+  title: "تسليم واجب المحاضرة الثالثة عشر (اسم الزمان والمكان واسم الآلة +الفصل السابع والفصل الثامن قصة +بناء الأفعال للمجهول +الاسم الممدود)",
+
+  grade: "الثالث الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoId: "Kp_5yGSGSnk",
+
+  videoTitle: "تسليم واجب المحاضرة الثالثة عشر (اسم الزمان والمكان واسم الآلة +الفصل السابع والفصل الثامن قصة +بناء الأفعال للمجهول +الاسم الممدود)",
+
+  questions: [
+    ...THIRD_CENTER_LECTURE_13_PART_1_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-13-homework-p1-q${index + 1}`,
+      number: index + 1,
+      type: "choice",
+      question: `اسم الزمان والمكان واسم الآلة - السؤال ${index + 1} - اختر الإجابة من كتابك`,
+      options: ["أ", "ب", "ج", "د"],
+      correctAnswer: answer,
+    })),
+    ...THIRD_CENTER_LECTURE_13_STORY_7_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-13-homework-story7-q${index + 1}`,
+      number: THIRD_CENTER_LECTURE_13_PART_1_ANSWERS.length + index + 1,
+      type: "essay",
+      question: `واجب القصة - الفصل السابع (الاستعداد للأزهر) - السؤال ${index + 1} - اكتب الإجابة من كتابك`,
+      acceptedAnswers: [answer],
+    })),
+    ...THIRD_CENTER_LECTURE_13_STORY_8_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-13-homework-story8-q${index + 1}`,
+      number:
+        THIRD_CENTER_LECTURE_13_PART_1_ANSWERS.length +
+        THIRD_CENTER_LECTURE_13_STORY_7_ANSWERS.length +
+        index +
+        1,
+      type: "essay",
+      question: `واجب القصة - الفصل الثامن (العلم بين مكانتين) - السؤال ${index + 1} - اكتب الإجابة من كتابك`,
+      acceptedAnswers: [answer],
+    })),
+    ...THIRD_CENTER_LECTURE_13_MAJHUL_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-13-homework-majhul-q${index + 1}`,
+      number:
+        THIRD_CENTER_LECTURE_13_PART_1_ANSWERS.length +
+        THIRD_CENTER_LECTURE_13_STORY_7_ANSWERS.length +
+        THIRD_CENTER_LECTURE_13_STORY_8_ANSWERS.length +
+        index +
+        1,
+      type: "choice",
+      question: `بناء الأفعال للمجهول - السؤال ${index + 1} - اختر الإجابة من كتابك`,
+      options: ["أ", "ب", "ج", "د"],
+      correctAnswer: answer,
+    })),
+    ...THIRD_CENTER_LECTURE_13_MAMDUD_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-13-homework-mamdud-q${index + 1}`,
+      number:
+        THIRD_CENTER_LECTURE_13_PART_1_ANSWERS.length +
+        THIRD_CENTER_LECTURE_13_STORY_7_ANSWERS.length +
+        THIRD_CENTER_LECTURE_13_STORY_8_ANSWERS.length +
+        THIRD_CENTER_LECTURE_13_MAJHUL_ANSWERS.length +
+        index +
+        1,
+      type: "choice",
+      question: `الاسم الممدود - السؤال ${index + 32} - اختر الإجابة من كتابك`,
+      options: ["أ", "ب", "ج", "د"],
+      correctAnswer: answer,
+    })),
+  ],
+};
+
 const HOMEWORKS = [
   {
     id: "homework-1",
@@ -1897,6 +2017,10 @@ const HOMEWORKS = [
   FIRST_CENTER_ISM_MAFOOL_VIDEO_ONLY,
 
   SECOND_CENTER_LECTURE_13_VIDEO_ONLY,
+
+  FIRST_CENTER_LECTURE_1_MUKATHAF_VIDEO_ONLY,
+
+  THIRD_CENTER_LECTURE_13_HOMEWORK,
 
 ];
 
