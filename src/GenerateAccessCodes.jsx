@@ -139,6 +139,17 @@ const gradesData = [
     month3Prefix: "TM3",
 
     /*
+      الشهر الرابع
+    */
+    month4CourseId:
+      "third-month-4-course",
+
+    month4CourseTitle:
+      "كورس الشهر الرابع - الصف الثالث الثانوي",
+
+    month4Prefix: "TM4",
+
+    /*
       الترم
     */
     termCourseId:
@@ -254,6 +265,10 @@ function GenerateAccessCodes() {
       return "الشهر الثالث";
     }
 
+    if (type === "month4") {
+      return "الشهر الرابع";
+    }
+
     if (type === "term") {
       return "ترم";
     }
@@ -300,6 +315,13 @@ function GenerateAccessCodes() {
       return (
         gradeData.month3Prefix ||
         "M3"
+      );
+    }
+
+    if (type === "month4") {
+      return (
+        gradeData.month4Prefix ||
+        "M4"
       );
     }
 
@@ -380,6 +402,20 @@ function GenerateAccessCodes() {
 
         courseTitle:
           gradeData.month3CourseTitle,
+      };
+    }
+
+    /*
+      الشهر الرابع
+      موجود حاليًا لتالتة ثانوي
+    */
+    if (type === "month4") {
+      return {
+        courseId:
+          gradeData.month4CourseId,
+
+        courseTitle:
+          gradeData.month4CourseTitle,
       };
     }
 
@@ -494,7 +530,8 @@ function GenerateAccessCodes() {
       */
       accessType:
         type === "month2" ||
-        type === "month3"
+        type === "month3" ||
+        type === "month4"
           ? "month"
           : type,
 
@@ -512,7 +549,8 @@ function GenerateAccessCodes() {
 
       targetScope:
         type === "month2" ||
-        type === "month3"
+        type === "month3" ||
+        type === "month4"
           ? "month"
           : type,
 
@@ -550,6 +588,16 @@ function GenerateAccessCodes() {
       !gradesData.find((item) => item.grade === newGrade)?.month2CourseId &&
       accessType ===
         "month2"
+    ) {
+      setAccessType(
+        "month"
+      );
+    }
+
+    if (
+      !gradesData.find((item) => item.grade === newGrade)?.month4CourseId &&
+      accessType ===
+        "month4"
     ) {
       setAccessType(
         "month"
@@ -714,6 +762,17 @@ function GenerateAccessCodes() {
     ) {
       setMessage(
         "❌ كود الشهر الثاني غير مهيأ لهذه السنة الدراسية."
+      );
+
+      return;
+    }
+
+    if (
+      accessType === "month4" &&
+      !selectedGradeData.month4CourseId
+    ) {
+      setMessage(
+        "❌ كود الشهر الرابع غير مهيأ لهذه السنة الدراسية."
       );
 
       return;
@@ -1259,6 +1318,12 @@ ${finishedGroups} / ${totalGroups}`
               grade === "الثالث الثانوي") && (
               <option value="month3">
                 كود الشهر الثالث
+              </option>
+            )}
+
+            {grade === "الثالث الثانوي" && (
+              <option value="month4">
+                كود الشهر الرابع
               </option>
             )}
 

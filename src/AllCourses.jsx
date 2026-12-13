@@ -58,6 +58,7 @@ import thirdMonthCourse from "./assets/third-month.jpeg";
 import thirdMonth2Course from "./assets/coursemonth2.jpeg";
 import thirdTermCourse from "./assets/third-term.jpeg";
 import thirdMonth3Course from "./assets/third-month-3.jpeg";
+import thirdMonth4Course from "./assets/fourth-month-3.jpeg";
 import firstMonth3Course from "./assets/third-month-1.jpeg";
 import secondMonth3Course from "./assets/third-month-2.jpeg";
 
@@ -93,6 +94,7 @@ const THIRD_SECONDARY_COURSE_IDS = new Set([
   "third-month-course",
   "third-month-2-course",
   "third-month-3-course",
+  "third-month-4-course",
   "third-term-course",
 ]);
 
@@ -150,6 +152,8 @@ const SECOND_LECTURE_10_EXAM_KEY = "secondLecture10Exam";
 const SECOND_LECTURE_10_EXAM_ID = "second-lecture-10-exam";
 const SECOND_LECTURE_11_EXAM_KEY = "secondLecture11Exam";
 const SECOND_LECTURE_11_EXAM_ID = "second-lecture-11-exam";
+const SECOND_LECTURE_12_EXAM_KEY = "secondLecture12Exam";
+const SECOND_LECTURE_12_EXAM_ID = "second-lecture-12-exam";
 
 /*
   ============================
@@ -757,6 +761,25 @@ const SECOND_SECONDARY_ELEVENTH_LECTURE = {
   homeworkTitle: "فيديو واجب المحاضرة الحادية عشر",
   homeworkVideoUrl: "https://youtu.be/mj3K9fMrmpE?si=DxSkKQjh99_fQcn5",
   courseLectureKey: "second-secondary-lecture-11",
+};
+
+const SECOND_SECONDARY_TWELFTH_LECTURE = {
+  id: "lesson-12",
+  title: "المحاضرة الثانية عشرة البدل وقصة كفاح طيبة",
+  description: "سلّم امتحان المحاضرة الثانية عشرة أولًا لفتح فيديو المحاضرة، وبعد مشاهدة 30% يفتح فيديو الواجب.",
+  youtubeUrl: "https://youtu.be/NwXT_ThVP0U?si=X6-pVSnrvCRh0Hd6",
+  videoUrl: "https://youtu.be/NwXT_ThVP0U?si=X6-pVSnrvCRh0Hd6",
+  videoTitle: "المحاضرة الثانية عشرة البدل وقصة كفاح طيبة",
+  exam1: true,
+  exam1Key: SECOND_LECTURE_12_EXAM_KEY,
+  exam1Title: "امتحان المحاضرة الثانية عشرة",
+  requiresPreviousExam: true,
+  requiredExamId: SECOND_LECTURE_12_EXAM_ID,
+  homeworkEnabled: true,
+  homeworkVideoOnly: true,
+  homeworkTitle: "فيديو واجب المحاضرة الثانية عشرة البدل وقصة كفاح طيبة",
+  homeworkVideoUrl: "https://youtu.be/Uybp9z2_Ge8?si=cTUE8fX6zF6BsRic",
+  courseLectureKey: "second-secondary-lecture-12",
 };
 
 /*
@@ -1841,6 +1864,10 @@ function AllCourses({
             ...SECOND_SECONDARY_ELEVENTH_LECTURE,
             courseLectureKey: "second-secondary-lecture-11",
           },
+          {
+            ...SECOND_SECONDARY_TWELFTH_LECTURE,
+            courseLectureKey: "second-secondary-lecture-12",
+          },
         ],
       };
     }
@@ -1995,6 +2022,10 @@ function AllCourses({
         const eleventhSecondLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-11" || lesson?.courseLectureKey === "second-secondary-lecture-11");
         if (eleventhSecondLessonIndex >= 0) lessons[eleventhSecondLessonIndex] = { ...lessons[eleventhSecondLessonIndex], ...SECOND_SECONDARY_ELEVENTH_LECTURE, courseLectureKey: "second-secondary-lecture-11" };
         else lessons.push({ ...SECOND_SECONDARY_ELEVENTH_LECTURE, courseLectureKey: "second-secondary-lecture-11" });
+
+        const twelfthSecondLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-12" || lesson?.courseLectureKey === "second-secondary-lecture-12");
+        if (twelfthSecondLessonIndex >= 0) lessons[twelfthSecondLessonIndex] = { ...lessons[twelfthSecondLessonIndex], ...SECOND_SECONDARY_TWELFTH_LECTURE, courseLectureKey: "second-secondary-lecture-12" };
+        else lessons.push({ ...SECOND_SECONDARY_TWELFTH_LECTURE, courseLectureKey: "second-secondary-lecture-12" });
       }
 
       // مراجعة أكتوبر: فيديو فقط في كورس الشهر الثاني وكورس الترم.
@@ -2079,6 +2110,14 @@ function AllCourses({
             ...THIRD_TWELFTH_LECTURE,
             courseLectureKey: "third-lecture-12",
           },
+        ],
+      };
+    }
+
+    if (course.id === "third-month-4-course") {
+      return {
+        ...course,
+        lessons: [
           {
             ...THIRD_THIRTEENTH_LECTURE,
             courseLectureKey: "third-lecture-13",
@@ -2907,6 +2946,10 @@ function AllCourses({
                       ...SECOND_SECONDARY_ELEVENTH_LECTURE,
                       courseLectureKey: "second-secondary-lecture-11",
                     },
+                    {
+                      ...SECOND_SECONDARY_TWELFTH_LECTURE,
+                      courseLectureKey: "second-secondary-lecture-12",
+                    },
                   ],
                 };
 
@@ -2968,6 +3011,28 @@ function AllCourses({
                   lessons: [],
                 });
 
+          const thirdMonthFourExists =
+            loadedCourses.some(
+              (course) =>
+                course.id ===
+                "third-month-4-course"
+            );
+
+          const thirdMonthFourCourse =
+            thirdMonthFourExists
+              ? null
+              : prepareThirdSecondaryCourse({
+                  id: "third-month-4-course",
+                  title: "كورس الشهر الرابع - الصف الثالث الثانوي",
+                  grade: "الصف الثالث الثانوي",
+                  description: "كورس الشهر الرابع للصف الثالث الثانوي.",
+                  price: thirdMonthOneCourse?.price ?? 150,
+                  active: true,
+                  isPublished: true,
+                  status: "active",
+                  lessons: [],
+                });
+
           setCourses([
             ...loadedCourses.filter(
               (course) =>
@@ -2993,6 +3058,9 @@ function AllCourses({
               : []),
             ...(thirdMonthThreeCourse
               ? [thirdMonthThreeCourse]
+              : []),
+            ...(thirdMonthFourCourse
+              ? [thirdMonthFourCourse]
               : []),
             SECOND_FREE_INTRO_COURSE,
           ]);
@@ -3196,6 +3264,7 @@ function AllCourses({
               "third-month-course": 1,
               "third-month-2-course": 2,
               "third-month-3-course": 3,
+              "third-month-4-course": 4,
             };
 
             return (
@@ -4875,6 +4944,13 @@ function AllCourses({
 
     if (
       course.id ===
+      "third-month-4-course"
+    ) {
+      return thirdMonth4Course;
+    }
+
+    if (
+      course.id ===
       "third-term-course"
     ) {
       return thirdTermCourse;
@@ -5335,7 +5411,7 @@ function AllCourses({
         تالتة ثانوي - المحاضرة الثالثة عشرة
       */
       else if (
-        ["third-month-3-course", "third-term-course"].includes(course.id) &&
+        ["third-month-3-course", "third-month-4-course", "third-term-course"].includes(course.id) &&
         lesson.id === "lesson-13"
       ) {
         window.alert("سلّم امتحان المحاضرة الثالثة عشرة أولًا لفتح فيديو المحاضرة.");
@@ -5359,6 +5435,11 @@ function AllCourses({
         lesson.id === "lesson-11"
       ) {
         window.alert("سلّم امتحان المحاضرة الحادية عشر أولًا لفتح فيديو المحاضرة.");
+      } else if (
+        ["second-month-3-course", "second-term-course"].includes(course.id) &&
+        lesson.id === "lesson-12"
+      ) {
+        window.alert("سلّم امتحان المحاضرة الثانية عشرة أولًا لفتح فيديو المحاضرة.");
       } else {
         window.alert(
           "سلّم الامتحان السابق أولًا لفتح فيديو المحاضرة."
@@ -6978,7 +7059,7 @@ function AllCourses({
       (finalExamKey === THIRD_LECTURE_12_EXAM_KEY || examKey === THIRD_LECTURE_12_EXAM_KEY);
 
     const isThirdLectureThirteenExam =
-      ["third-month-3-course", "third-term-course"].includes(course.id) &&
+      ["third-month-3-course", "third-month-4-course", "third-term-course"].includes(course.id) &&
       (finalExamKey === THIRD_LECTURE_13_EXAM_KEY || examKey === THIRD_LECTURE_13_EXAM_KEY);
 
     const isSecondLectureNineExam =
@@ -6992,6 +7073,10 @@ function AllCourses({
     const isSecondLectureElevenExam =
       ["second-month-3-course", "second-term-course"].includes(course.id) &&
       (finalExamKey === SECOND_LECTURE_11_EXAM_KEY || examKey === SECOND_LECTURE_11_EXAM_KEY);
+
+    const isSecondLectureTwelveExam =
+      ["second-month-3-course", "second-term-course"].includes(course.id) &&
+      (finalExamKey === SECOND_LECTURE_12_EXAM_KEY || examKey === SECOND_LECTURE_12_EXAM_KEY);
 
     const isThirdLectureNineExam =
       ["third-month-3-course", "third-term-course"].includes(course.id) &&
@@ -7234,7 +7319,7 @@ function AllCourses({
       // امتحان المحاضرة الثانية عشرة لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
     } else if (isThirdLectureThirteenExam) {
       // امتحان المحاضرة الثالثة عشرة لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
-    } else if (isSecondLectureNineExam || isSecondLectureTenExam || isSecondLectureElevenExam) {
+    } else if (isSecondLectureNineExam || isSecondLectureTenExam || isSecondLectureElevenExam || isSecondLectureTwelveExam) {
       // امتحانا المحاضرتين التاسعة والعاشرة لتانية ثانوي يفتحان قبل المحاضرة ولا يتطلبان مشاهدتها.
     } else if (
       isThirdLectureFiveExam
@@ -8286,6 +8371,9 @@ function AllCourses({
           )}
           isSecondLecture11ExamCompleted={isExamCompleted(
             SECOND_LECTURE_11_EXAM_ID
+          )}
+          isSecondLecture12ExamCompleted={isExamCompleted(
+            SECOND_LECTURE_12_EXAM_ID
           )}
           isSecondComprehensiveExamCompleted={
             isExamCompleted("secondMonthComprehensiveExam") ||

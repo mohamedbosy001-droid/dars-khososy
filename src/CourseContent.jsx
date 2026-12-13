@@ -93,6 +93,7 @@ function CourseContent({
   isSecondLecture9ExamCompleted = false,
   isSecondLecture10ExamCompleted = false,
   isSecondLecture11ExamCompleted = false,
+  isSecondLecture12ExamCompleted = false,
   isSecondComprehensiveExamCompleted = false,
 
   /*
@@ -873,6 +874,10 @@ function CourseContent({
                 ["second-month-3-course", "second-term-course"].includes(course.id) &&
                 (lesson.id === "lesson-10" || lesson.courseLectureKey === "second-secondary-lecture-10");
 
+              const isSecondTwelfthLesson =
+                ["second-month-3-course", "second-term-course"].includes(course.id) &&
+                (lesson.id === "lesson-12" || lesson.courseLectureKey === "second-secondary-lecture-12");
+
               const isSecondEleventhLesson =
                 ["second-month-3-course", "second-term-course"].includes(course.id) &&
                 (lesson.id === "lesson-11" || lesson.courseLectureKey === "second-secondary-lecture-11");
@@ -945,7 +950,7 @@ function CourseContent({
                 (lesson.id === "lesson-12" || lesson.courseLectureKey === "third-lecture-12");
 
               const isThirdThirteenthLesson =
-                ["third-month-3-course", "third-term-course"].includes(course?.id) &&
+                ["third-month-3-course", "third-month-4-course", "third-term-course"].includes(course?.id) &&
                 (lesson.id === "lesson-13" || lesson.courseLectureKey === "third-lecture-13");
 
               // مراجعة أكتوبر تفتح مباشرة بدون امتحانات أو واجبات سابقة.
@@ -988,6 +993,7 @@ function CourseContent({
                     !isSecondNinthLesson &&
                     !isSecondTenthLesson &&
                     !isSecondEleventhLesson &&
+                    !isSecondTwelfthLesson &&
                     !isThirdSecondLesson &&
                     !isThirdThirdLesson &&
                     !isThirdFourthLesson &&
@@ -1063,6 +1069,10 @@ function CourseContent({
                   (
                     isSecondEleventhLesson &&
                     isSecondLecture11ExamCompleted
+                  ) ||
+                  (
+                    isSecondTwelfthLesson &&
+                    isSecondLecture12ExamCompleted
                   ) ||
                   (
                     isSecondThirdLesson &&
@@ -2605,6 +2615,32 @@ function CourseContent({
                         </button>
                       )}
 
+                      {/* امتحان المحاضرة الثانية عشرة - تانية ثانوي: يظهر قبل فيديو الشرح */}
+                      {isSecondTwelfthLesson && hasExam1 && (
+                        <button
+                          type="button"
+                          className={`course-content-card exam-card ${unlocked ? "available" : "locked"}`}
+                          disabled={!unlocked}
+                          onClick={() => onOpenExam?.(lesson, lesson.exam1Key || "secondLecture12Exam")}
+                          style={{ width: "100%", marginBottom: "14px" }}
+                        >
+                          <div className="course-content-card-icon">
+                            {isSecondLecture12ExamCompleted ? <FaCheckCircle /> : unlocked ? <FaClipboardCheck /> : <FaLock />}
+                          </div>
+                          <div className="course-content-card-info">
+                            <h3>{lesson.exam1Title || "امتحان المحاضرة الثانية عشرة"}</h3>
+                            <p>
+                              {!unlocked
+                                ? "فعّل الكورس أو المحاضرة أولًا لفتح الامتحان"
+                                : isSecondLecture12ExamCompleted
+                                  ? "تم تسليم الامتحان - فيديو الشرح متاح الآن"
+                                  : "سلّم الامتحان أولًا لفتح فيديو المحاضرة الثانية عشرة"}
+                            </p>
+                          </div>
+                          {isSecondLecture12ExamCompleted && <FaCheckCircle className="course-content-completed-icon" />}
+                        </button>
+                      )}
+
                       {/* امتحان المحاضرة الحادية عشر - تانية ثانوي: يظهر قبل فيديو الشرح */}
                       {isSecondEleventhLesson && hasExam1 && (
                         <button
@@ -2756,6 +2792,9 @@ function CourseContent({
                                                   : isSecondEleventhLesson &&
                                                       !isSecondLecture11ExamCompleted
                                                     ? "سلّم امتحان المحاضرة الحادية عشر أولًا لفتح فيديو الشرح"
+                                                    : isSecondTwelfthLesson &&
+                                                      !isSecondLecture12ExamCompleted
+                                                    ? "سلّم امتحان المحاضرة الثانية عشرة أولًا لفتح فيديو الشرح"
                                                     : isFirstSeventhLesson &&
                                                   !isFirstLecture7ExamCompleted
                                                 ? "سلّم امتحان المحاضرة السابعة أولًا لفتح فيديو الشرح"
@@ -3228,6 +3267,7 @@ function CourseContent({
                           !isSecondNinthLesson &&
                           !isSecondTenthLesson &&
                           !isSecondEleventhLesson &&
+                          !isSecondTwelfthLesson &&
                           !hideExam1InSourceLesson &&
                           !isFirstSixthLesson &&
                           !isFirstSeventhLesson &&
