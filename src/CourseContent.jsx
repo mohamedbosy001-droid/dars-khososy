@@ -1284,7 +1284,7 @@ function CourseContent({
               */
 
               const showSecondSecondaryExamBeforeSecondLesson =
-                !isSecondLectureFiveSixCourse &&
+                course?.id !== "second-month-2-course" &&
                 isSecondSecondaryCourse &&
                 lessonIndex === 1 &&
                 firstLesson;
@@ -1297,7 +1297,7 @@ function CourseContent({
               */
 
               const showSecondSecondaryExamBeforeThirdLesson =
-                !isSecondLectureFiveSixCourse &&
+                course?.id !== "second-month-2-course" &&
                 isSecondSecondaryCourse &&
                 lesson.id === "lesson-3" &&
                 secondLesson;
