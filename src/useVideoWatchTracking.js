@@ -14,7 +14,7 @@ import { db } from "./firebase";
 
   - بيحسب الثواني اللي الطالب اتفرجها فعلًا (التقديم والسرعات مش بتتحسب كمشاهدة زيادة).
   - بيحفظ في ملف الطالب في الحقل: videoWatchLog
-  - بيحفظ كل 15 ثانية تقريبًا + عند إيقاف الفيديو أو إغلاقه.
+  - بيحفظ كل 60 ثانية تقريبًا + عند إيقاف الفيديو أو إغلاقه.
 
   الاستخدام:
     useVideoWatchTracking({
@@ -25,7 +25,7 @@ import { db } from "./firebase";
     });
 */
 
-const SAVE_EVERY_MS = 15000;
+const SAVE_EVERY_MS = 60000;
 const TICK_EVERY_MS = 1000;
 
 function safeKey(value) {
