@@ -50,6 +50,17 @@ const gradesData = [
 
     month3Prefix: "FM3",
 
+    /*
+      المراجعة النهائية
+    */
+    revisionCourseId:
+      "first-final-revision-course",
+
+    revisionCourseTitle:
+      "المراجعة النهائية - الصف الأول الثانوي",
+
+    revisionPrefix: "FR",
+
     termCourseId:
       "first-term-course",
 
@@ -269,6 +280,10 @@ function GenerateAccessCodes() {
       return "الشهر الرابع";
     }
 
+    if (type === "revision") {
+      return "المراجعة النهائية";
+    }
+
     if (type === "term") {
       return "ترم";
     }
@@ -322,6 +337,13 @@ function GenerateAccessCodes() {
       return (
         gradeData.month4Prefix ||
         "M4"
+      );
+    }
+
+    if (type === "revision") {
+      return (
+        gradeData.revisionPrefix ||
+        "RV"
       );
     }
 
@@ -416,6 +438,20 @@ function GenerateAccessCodes() {
 
         courseTitle:
           gradeData.month4CourseTitle,
+      };
+    }
+
+    /*
+      المراجعة النهائية
+      موجودة حاليًا لأولى ثانوي
+    */
+    if (type === "revision") {
+      return {
+        courseId:
+          gradeData.revisionCourseId,
+
+        courseTitle:
+          gradeData.revisionCourseTitle,
       };
     }
 
@@ -531,7 +567,8 @@ function GenerateAccessCodes() {
       accessType:
         type === "month2" ||
         type === "month3" ||
-        type === "month4"
+        type === "month4" ||
+        type === "revision"
           ? "month"
           : type,
 
@@ -550,7 +587,8 @@ function GenerateAccessCodes() {
       targetScope:
         type === "month2" ||
         type === "month3" ||
-        type === "month4"
+        type === "month4" ||
+        type === "revision"
           ? "month"
           : type,
 
@@ -588,6 +626,16 @@ function GenerateAccessCodes() {
       !gradesData.find((item) => item.grade === newGrade)?.month2CourseId &&
       accessType ===
         "month2"
+    ) {
+      setAccessType(
+        "month"
+      );
+    }
+
+    if (
+      !gradesData.find((item) => item.grade === newGrade)?.revisionCourseId &&
+      accessType ===
+        "revision"
     ) {
       setAccessType(
         "month"
@@ -762,6 +810,17 @@ function GenerateAccessCodes() {
     ) {
       setMessage(
         "❌ كود الشهر الثاني غير مهيأ لهذه السنة الدراسية."
+      );
+
+      return;
+    }
+
+    if (
+      accessType === "revision" &&
+      !selectedGradeData.revisionCourseId
+    ) {
+      setMessage(
+        "❌ كود المراجعة النهائية غير مهيأ لهذه السنة الدراسية."
       );
 
       return;
@@ -1318,6 +1377,12 @@ ${finishedGroups} / ${totalGroups}`
               grade === "الثالث الثانوي") && (
               <option value="month3">
                 كود الشهر الثالث
+              </option>
+            )}
+
+            {grade === "الأول الثانوي" && (
+              <option value="revision">
+                كود المراجعة النهائية
               </option>
             )}
 
