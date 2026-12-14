@@ -60,6 +60,7 @@ import thirdTermCourse from "./assets/third-term.jpeg";
 import thirdMonth3Course from "./assets/third-month-3.jpeg";
 import thirdMonth4Course from "./assets/fourth-month-3.jpeg";
 import firstMonth3Course from "./assets/third-month-1.jpeg";
+import firstFinalRevisionCourse from "./assets/final-revision-1.jpeg";
 import secondMonth3Course from "./assets/third-month-2.jpeg";
 
 import "./AllCourses.css";
@@ -472,6 +473,28 @@ const FIRST_SECONDARY_TENTH_LECTURE = {
   homeworkEnabled: false,
   homeworkKey: "",
   courseLectureKey: "first-secondary-lecture-10",
+};
+
+/*
+  المراجعة النهائية - أولى ثانوي
+  المحاضرة الأولى (شرح الأدب كاملًا) + فيديو الواجب بعد مشاهدة 30%
+*/
+
+const FIRST_FINAL_REVISION_LECTURE_1 = {
+  id: "final-revision-lecture-1",
+  title: "المحاضرة الأولى كورس المراجعات النهائية شرح الأدب كاملاً",
+  description: "شاهد 30% من المحاضرة ليفتح فيديو الواجب.",
+  youtubeUrl: "https://youtube.com/watch?v=nCgP-mjcABg&si=IX2Mr3o-BLIPmBRs",
+  videoUrl: "https://youtube.com/watch?v=nCgP-mjcABg&si=IX2Mr3o-BLIPmBRs",
+  videoTitle: "المحاضرة الأولى كورس المراجعات النهائية شرح الأدب كاملاً",
+  exam1: false,
+  exam1Key: "",
+  exam1Title: "",
+  homeworkEnabled: true,
+  homeworkVideoOnly: true,
+  homeworkTitle: "واجب المحاضرة الأولى مكثف الأدب كامل + امتحان بالمواصفات الجديدة",
+  homeworkVideoUrl: "https://youtu.be/zBDHvFA_5JI?si=GJEm5sxv4LQk4sZP",
+  courseLectureKey: "first-final-revision-lecture-1",
 };
 
 /*
@@ -1616,6 +1639,17 @@ function AllCourses({
       أولى ثانوي
       ============================
     */
+
+    if (course.id === "first-final-revision-course") {
+      return {
+        ...course,
+        lessons: [
+          {
+            ...FIRST_FINAL_REVISION_LECTURE_1,
+          },
+        ],
+      };
+    }
 
     if (course.id === "first-month-3-course") {
       return {
@@ -2873,6 +2907,30 @@ function AllCourses({
                   ],
                 };
 
+          const firstFinalRevisionExists =
+            loadedCourses.some(
+              (course) => course.id === "first-final-revision-course"
+            );
+
+          const firstFinalRevisionCourse =
+            firstFinalRevisionExists
+              ? null
+              : {
+                  id: "first-final-revision-course",
+                  title: "المراجعة النهائية",
+                  grade: "الأول الثانوي",
+                  description: "كورس المراجعات النهائية للصف الأول الثانوي.",
+                  price: firstMonthOneCourse?.price ?? 100,
+                  active: true,
+                  isPublished: true,
+                  status: "active",
+                  lessons: [
+                    {
+                      ...FIRST_FINAL_REVISION_LECTURE_1,
+                    },
+                  ],
+                };
+
           const secondMonthOneCourse =
             loadedCourses.find(
               (course) =>
@@ -3044,6 +3102,9 @@ function AllCourses({
               : []),
             ...(firstMonthThreeCourse
               ? [firstMonthThreeCourse]
+              : []),
+            ...(firstFinalRevisionCourse
+              ? [firstFinalRevisionCourse]
               : []),
             ...(secondMonthTwoCourse
               ? [secondMonthTwoCourse]
@@ -3225,6 +3286,7 @@ function AllCourses({
             normalizeGrade("الأول الثانوي")
           ) {
             const firstOrder = {
+              "first-final-revision-course": -1,
               "first-term-course": 0,
               "first-month-course": 1,
               "first-month-2-course": 2,
@@ -4884,6 +4946,13 @@ function AllCourses({
       "first-month-3-course"
     ) {
       return firstMonth3Course;
+    }
+
+    if (
+      course.id ===
+      "first-final-revision-course"
+    ) {
+      return firstFinalRevisionCourse;
     }
 
     if (
