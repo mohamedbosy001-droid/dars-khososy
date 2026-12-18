@@ -4559,6 +4559,776 @@ videoId: "g4oIr06pQjI",
 ],
   },
 
+  thirdLecture14Homework: {
+    id: "third-lecture-14-homework",
+    title: "تسليم واجب المحاضرة الرابعة عشرة (نهاية الوحدة الثانية أسلوب التفضيل + الاسم المقصور والمنقوص)",
+    grade: "الثالث الثانوي",
+    questions: [
+      {
+            "id": "third-lecture-14-homework-q1",
+            "number": 1,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 1 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q2",
+            "number": 2,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 2 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q3",
+            "number": 3,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 3 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q4",
+            "number": 4,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 4 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-14-homework-q5",
+            "number": 5,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 5 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q6",
+            "number": 6,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 6 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q7",
+            "number": 7,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 7 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q8",
+            "number": 8,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 8 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q9",
+            "number": 9,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 9 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q10",
+            "number": 10,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 10 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q11",
+            "number": 11,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 11 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q12",
+            "number": 12,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 12 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-14-homework-q13",
+            "number": 13,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 13 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q14",
+            "number": 14,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 14 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q15",
+            "number": 15,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 15 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-14-homework-q16",
+            "number": 16,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 16 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q17",
+            "number": 17,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 17 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q18",
+            "number": 18,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 18 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q19",
+            "number": 19,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 19 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q20",
+            "number": 20,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 20 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q21",
+            "number": 21,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 21 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-14-homework-q22",
+            "number": 22,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 22 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-14-homework-q23",
+            "number": 23,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 23 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q24",
+            "number": 24,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 24 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q25",
+            "number": 25,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 25 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q26",
+            "number": 26,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 26 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q27",
+            "number": 27,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 27 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q28",
+            "number": 28,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 28 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q29",
+            "number": 29,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 29 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q30",
+            "number": 30,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 30 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q31",
+            "number": 31,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 31 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q32",
+            "number": 32,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 32 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q33",
+            "number": 33,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 33 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q34",
+            "number": 34,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 34 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q35",
+            "number": 35,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 35 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q36",
+            "number": 36,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 36 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q37",
+            "number": 37,
+            "type": "choice",
+            "question": "أسلوب التفضيل - السؤال 37 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q38",
+            "number": 38,
+            "type": "essay",
+            "question": "أسلوب التفضيل - السؤال 38 - اكتب الإجابة من كتابك",
+            "acceptedAnswers": [
+                  "فعل ماضٍ - اسم تفضيل - أسلوب تعجب"
+            ]
+      },
+      {
+            "id": "third-lecture-14-homework-q39",
+            "number": 39,
+            "type": "essay",
+            "question": "أسلوب التفضيل - السؤال 39 - اكتب الإجابة من كتابك",
+            "acceptedAnswers": [
+                  "الكثريات (لأنه اسم التفضيل المقترن بأل يطابق ما قبله)"
+            ]
+      },
+      {
+            "id": "third-lecture-14-homework-q40",
+            "number": 40,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 12 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q41",
+            "number": 41,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 13 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q42",
+            "number": 42,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 14 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q43",
+            "number": 43,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 15 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q44",
+            "number": 44,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 16 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q45",
+            "number": 45,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 17 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q46",
+            "number": 46,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 18 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1,
+            "alsoCorrectAnswers": [
+                  3
+            ]
+      },
+      {
+            "id": "third-lecture-14-homework-q47",
+            "number": 47,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 19 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q48",
+            "number": 48,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 20 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q49",
+            "number": 49,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 21 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-14-homework-q50",
+            "number": 50,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 22 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q51",
+            "number": 51,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 23 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 0
+      },
+      {
+            "id": "third-lecture-14-homework-q52",
+            "number": 52,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 24 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q53",
+            "number": 53,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 25 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q54",
+            "number": 54,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 26 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q55",
+            "number": 55,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 27 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q56",
+            "number": 56,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 28 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 1
+      },
+      {
+            "id": "third-lecture-14-homework-q57",
+            "number": 57,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 29 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 2
+      },
+      {
+            "id": "third-lecture-14-homework-q58",
+            "number": 58,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 30 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      },
+      {
+            "id": "third-lecture-14-homework-q59",
+            "number": 59,
+            "type": "choice",
+            "question": "الاسم المنقوص والاسم المقصور - السؤال 31 - اختر الإجابة من كتابك",
+            "options": [
+                  "أ",
+                  "ب",
+                  "ج",
+                  "د"
+            ],
+            "correctAnswer": 3
+      }
+],
+  },
+
 };
 
 export default homeworkData;

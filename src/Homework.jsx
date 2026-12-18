@@ -1867,6 +1867,136 @@ const THIRD_CENTER_LECTURE_13_HOMEWORK = {
   ],
 };
 
+/* =========================================================
+   واجب المحاضرة الثانية في المراجعات النهائية (البلاغة) - أولى ثانوي سنتر
+   فيديو فقط
+========================================================= */
+
+const FIRST_CENTER_FINAL_REVISION_LECTURE_2_VIDEO_ONLY = {
+  id: "first-center-final-revision-lecture-2-video-only",
+
+  title: "واجب المحاضرة الثانية في المراجعات النهائية البلاغة",
+
+  grade: "الأول الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoOnly: true,
+
+  videoId: "S6JGgNIi2sQ",
+
+  questions: [],
+};
+
+/* =========================================================
+   فيديو واجب القراءة والنصوص وقصة الأرض وقصة كفاح طيبة والعطف - تانية ثانوي سنتر
+   فيديو فقط (جزءان)
+========================================================= */
+
+const SECOND_CENTER_READING_TEXTS_VIDEO_ONLY_1 = {
+  id: "second-center-reading-texts-video-only-1",
+
+  title: "فيديو واجب القراءة والنصوص وقصة الأرض وقصة كفاح طيبة والعطف",
+
+  grade: "الثاني الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoOnly: true,
+
+  videoId: "YAMVKfeo7r0",
+
+  questions: [],
+};
+
+const SECOND_CENTER_READING_TEXTS_VIDEO_ONLY_2 = {
+  id: "second-center-reading-texts-video-only-2",
+
+  title: "تابع فيديو واجب القراءة والنصوص وقصة الأرض وقصة كفاح طيبة والعطف",
+
+  grade: "الثاني الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoOnly: true,
+
+  videoId: "iGMSoqVAfbg",
+
+  questions: [],
+};
+
+/* =========================================================
+   واجب المحاضرة الرابعة عشرة - تالتة ثانوي سنتر
+   (نهاية الوحدة الثانية: أسلوب التفضيل + الاسم المقصور والمنقوص)
+   لازم الطالب يسلم الواجب أولًا، وبعد التسليم يفتح فيديو الواجب
+========================================================= */
+
+const THIRD_CENTER_LECTURE_14_PART_1_ANSWERS = [1, 1, 1, 0, 3, 3, 2, 3, 1, 3, 2, 0, 2, 3, 0, 1, 3, 3, 3, 1, 0, 0, 1, 2, 2, 2, 3, 1, 3, 1, 3, 2, 2, 1, 1, 3, 3];
+
+const THIRD_CENTER_LECTURE_14_ESSAY_ANSWERS = [
+  "فعل ماضٍ - اسم تفضيل - أسلوب تعجب",
+  "الكثريات (لأنه اسم التفضيل المقترن بأل يطابق ما قبله)",
+];
+
+const THIRD_CENTER_LECTURE_14_PART_2_ANSWERS = [2, 2, 3, 3, 2, 3, 1, 2, 2, 0, 3, 0, 3, 3, 2, 3, 1, 2, 3, 3];
+
+const THIRD_CENTER_LECTURE_14_PART_2_EXTRA_CORRECT = { 6: [3] };
+
+const THIRD_CENTER_LECTURE_14_HOMEWORK = {
+  id: "third-center-lecture-14-homework",
+
+  title: "تسليم واجب المحاضرة الرابعة عشرة (نهاية الوحدة الثانية أسلوب التفضيل+ الاسم المقصور والمنقوص)",
+
+  grade: "الثالث الثانوي",
+
+  studentType: "center",
+
+  centerOnly: true,
+
+  videoId: "McYKYui-WE0",
+
+  videoTitle: "ڤيديو واجب المحاضرة الرابعة عشرة (نهاية الوحدة الثانية أسلوب التفضيل+ الاسم المقصور والمنقوص)",
+
+  questions: [
+    ...THIRD_CENTER_LECTURE_14_PART_1_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-14-homework-p1-q${index + 1}`,
+      number: index + 1,
+      type: "choice",
+      question: `أسلوب التفضيل - السؤال ${index + 1} - اختر الإجابة من كتابك`,
+      options: ["أ", "ب", "ج", "د"],
+      correctAnswer: answer,
+    })),
+    ...THIRD_CENTER_LECTURE_14_ESSAY_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-14-homework-essay-q${index + 1}`,
+      number: THIRD_CENTER_LECTURE_14_PART_1_ANSWERS.length + index + 1,
+      type: "essay",
+      question: `أسلوب التفضيل - السؤال ${THIRD_CENTER_LECTURE_14_PART_1_ANSWERS.length + index + 1} - اكتب الإجابة من كتابك`,
+      acceptedAnswers: [answer],
+    })),
+    ...THIRD_CENTER_LECTURE_14_PART_2_ANSWERS.map((answer, index) => ({
+      id: `third-center-lecture-14-homework-p2-q${index + 1}`,
+      number:
+        THIRD_CENTER_LECTURE_14_PART_1_ANSWERS.length +
+        THIRD_CENTER_LECTURE_14_ESSAY_ANSWERS.length +
+        index +
+        1,
+      type: "choice",
+      question: `الاسم المنقوص والاسم المقصور - السؤال ${index + 12} - اختر الإجابة من كتابك`,
+      options: ["أ", "ب", "ج", "د"],
+      correctAnswer: answer,
+      ...(THIRD_CENTER_LECTURE_14_PART_2_EXTRA_CORRECT[index]
+        ? { alsoCorrectAnswers: THIRD_CENTER_LECTURE_14_PART_2_EXTRA_CORRECT[index] }
+        : {}),
+    })),
+  ],
+};
+
 const HOMEWORKS = [
   {
     id: "homework-1",
@@ -2021,6 +2151,14 @@ const HOMEWORKS = [
   FIRST_CENTER_LECTURE_1_MUKATHAF_VIDEO_ONLY,
 
   THIRD_CENTER_LECTURE_13_HOMEWORK,
+
+  FIRST_CENTER_FINAL_REVISION_LECTURE_2_VIDEO_ONLY,
+
+  SECOND_CENTER_READING_TEXTS_VIDEO_ONLY_1,
+
+  SECOND_CENTER_READING_TEXTS_VIDEO_ONLY_2,
+
+  THIRD_CENTER_LECTURE_14_HOMEWORK,
 
 ];
 
@@ -3262,7 +3400,13 @@ function Homework({
 
             const isCorrect =
               selectedOption ===
-              question.correctAnswer;
+                question.correctAnswer ||
+              (Array.isArray(
+                question.alsoCorrectAnswers
+              ) &&
+                question.alsoCorrectAnswers.includes(
+                  selectedOption
+                ));
 
             if (isCorrect) {
               score += 1;

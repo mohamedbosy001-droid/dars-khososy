@@ -62,6 +62,7 @@ import thirdMonth4Course from "./assets/fourth-month-3.jpeg";
 import firstMonth3Course from "./assets/third-month-1.jpeg";
 import firstFinalRevisionCourse from "./assets/final-revision-1.jpeg";
 import secondMonth3Course from "./assets/third-month-2.jpeg";
+import secondMonth4Course from "./assets/fourth-month2.jpeg";
 
 import "./AllCourses.css";
 import "./Exam.css";
@@ -88,6 +89,7 @@ const FIRST_SECONDARY_COURSE_IDS = new Set([
 const SECOND_SECONDARY_COURSE_IDS = new Set([
   "second-month-course",
   "second-month-2-course",
+  "second-month-4-course",
   "second-term-course",
 ]);
 
@@ -155,6 +157,8 @@ const SECOND_LECTURE_11_EXAM_KEY = "secondLecture11Exam";
 const SECOND_LECTURE_11_EXAM_ID = "second-lecture-11-exam";
 const SECOND_LECTURE_12_EXAM_KEY = "secondLecture12Exam";
 const SECOND_LECTURE_12_EXAM_ID = "second-lecture-12-exam";
+const SECOND_LECTURE_13_EXAM_KEY = "secondLecture13Exam";
+const SECOND_LECTURE_13_EXAM_ID = "second-lecture-13-exam";
 
 /*
   ============================
@@ -197,6 +201,8 @@ const THIRD_LECTURE_12_EXAM_KEY = "thirdLecture12Exam";
 const THIRD_LECTURE_12_EXAM_ID = "third-lecture-12-exam";
 const THIRD_LECTURE_13_EXAM_KEY = "thirdLecture13Exam";
 const THIRD_LECTURE_13_EXAM_ID = "third-lecture-13-exam";
+const THIRD_LECTURE_14_EXAM_KEY = "thirdLecture14Exam";
+const THIRD_LECTURE_14_EXAM_ID = "third-lecture-14-exam";
 
 /*
   الكورسات المجانية القديمة تظل موجودة في الكود/Firestore
@@ -786,6 +792,25 @@ const SECOND_SECONDARY_ELEVENTH_LECTURE = {
   courseLectureKey: "second-secondary-lecture-11",
 };
 
+const SECOND_SECONDARY_THIRTEENTH_LECTURE = {
+  id: "lesson-13",
+  title: "المحاضرة الثالثة عشرة درس حقوق الإنسان بين العالمية والخصوصية وقصة الأرض",
+  description: "سلّم امتحان المحاضرة الثالثة عشرة أولًا لفتح فيديو المحاضرة، وبعد مشاهدة 30% يفتح فيديو الواجب.",
+  youtubeUrl: "https://youtu.be/oFQ-crQkI7s?si=DVuVCATWWDK0DG2M",
+  videoUrl: "https://youtu.be/oFQ-crQkI7s?si=DVuVCATWWDK0DG2M",
+  videoTitle: "المحاضرة الثالثة عشرة درس حقوق الإنسان بين العالمية والخصوصية وقصة الأرض",
+  exam1: true,
+  exam1Key: SECOND_LECTURE_13_EXAM_KEY,
+  exam1Title: "امتحان المحاضرة الثالثة عشرة",
+  requiresPreviousExam: true,
+  requiredExamId: SECOND_LECTURE_13_EXAM_ID,
+  homeworkEnabled: true,
+  homeworkVideoOnly: true,
+  homeworkTitle: "فيديو واجب القراءة والنصوص وقصة الأرض وقصة كفاح طيبة والعطف",
+  homeworkVideoUrl: "https://youtu.be/YAMVKfeo7r0?si=jYLvaR0gB3BCOQYg",
+  courseLectureKey: "second-secondary-lecture-13",
+};
+
 const SECOND_SECONDARY_TWELFTH_LECTURE = {
   id: "lesson-12",
   title: "المحاضرة الثانية عشرة البدل وقصة كفاح طيبة",
@@ -1165,6 +1190,29 @@ const THIRD_THIRTEENTH_LECTURE = {
   entryExamKey: THIRD_LECTURE_13_EXAM_KEY,
   entryExamTitle: "امتحان المحاضرة الثالثة عشرة",
   courseLectureKey: "third-lecture-13",
+};
+
+const THIRD_FOURTEENTH_LECTURE = {
+  id: "lesson-14",
+  title: "المحاضرة الرابعة عشرة شرح اسم التفضيل والاسم المنقوص والمقصور",
+  description: "سلّم امتحان المحاضرة الرابعة عشرة أولًا لفتح فيديو المحاضرة، وشاهد 30% من المحاضرة لفتح الواجب، وبعد تسليم الواجب يفتح فيديو حل الواجب.",
+  youtubeUrl: "https://youtu.be/tpT-nojrJBw?si=jsStMZQmJdKDkvoa",
+  videoUrl: "https://youtu.be/tpT-nojrJBw?si=jsStMZQmJdKDkvoa",
+  videoTitle: "المحاضرة الرابعة عشرة شرح اسم التفضيل والاسم المنقوص والمقصور",
+  exam1: false,
+  exam1Key: "",
+  exam1Title: "",
+  homeworkEnabled: true,
+  homeworkKey: "thirdLecture14Homework",
+  homeworkTitle: "تسليم واجب المحاضرة الرابعة عشرة (نهاية الوحدة الثانية أسلوب التفضيل + الاسم المقصور والمنقوص)",
+  homeworkSolutionUrl: "https://youtu.be/McYKYui-WE0?si=w92tdV825yAKwhNe",
+  solutionVideoUrl: "https://youtu.be/McYKYui-WE0?si=w92tdV825yAKwhNe",
+  homeworkSolutionTitle: "ڤيديو واجب المحاضرة الرابعة عشرة (نهاية الوحدة الثانية أسلوب التفضيل + الاسم المقصور والمنقوص)",
+  requiresPreviousExam: true,
+  requiredExamId: THIRD_LECTURE_14_EXAM_ID,
+  entryExamKey: THIRD_LECTURE_14_EXAM_KEY,
+  entryExamTitle: "امتحان المحاضرة الرابعة عشر",
+  courseLectureKey: "third-lecture-14",
 };
 
 function renderUnderlinedQuestionText(text) {
@@ -1882,6 +1930,18 @@ function AllCourses({
       تانية ثانوي - كورس الشهر الثالث: المحاضرتان التاسعة والعاشرة فقط
     */
 
+    if (course.id === "second-month-4-course") {
+      return {
+        ...course,
+        lessons: [
+          {
+            ...SECOND_SECONDARY_THIRTEENTH_LECTURE,
+            courseLectureKey: "second-secondary-lecture-13",
+          },
+        ],
+      };
+    }
+
     if (course.id === "second-month-3-course") {
       return {
         ...course,
@@ -2060,6 +2120,10 @@ function AllCourses({
         const twelfthSecondLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-12" || lesson?.courseLectureKey === "second-secondary-lecture-12");
         if (twelfthSecondLessonIndex >= 0) lessons[twelfthSecondLessonIndex] = { ...lessons[twelfthSecondLessonIndex], ...SECOND_SECONDARY_TWELFTH_LECTURE, courseLectureKey: "second-secondary-lecture-12" };
         else lessons.push({ ...SECOND_SECONDARY_TWELFTH_LECTURE, courseLectureKey: "second-secondary-lecture-12" });
+
+        const thirteenthSecondLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-13" || lesson?.courseLectureKey === "second-secondary-lecture-13");
+        if (thirteenthSecondLessonIndex >= 0) lessons[thirteenthSecondLessonIndex] = { ...lessons[thirteenthSecondLessonIndex], ...SECOND_SECONDARY_THIRTEENTH_LECTURE, courseLectureKey: "second-secondary-lecture-13" };
+        else lessons.push({ ...SECOND_SECONDARY_THIRTEENTH_LECTURE, courseLectureKey: "second-secondary-lecture-13" });
       }
 
       // مراجعة أكتوبر: فيديو فقط في كورس الشهر الثاني وكورس الترم.
@@ -2155,6 +2219,10 @@ function AllCourses({
           {
             ...THIRD_THIRTEENTH_LECTURE,
             courseLectureKey: "third-lecture-13",
+          },
+          {
+            ...THIRD_FOURTEENTH_LECTURE,
+            courseLectureKey: "third-lecture-14",
           },
         ],
       };
@@ -2447,6 +2515,11 @@ function AllCourses({
       if (thirteenthThirdLessonIndex >= 0) lessons[thirteenthThirdLessonIndex] = { ...lessons[thirteenthThirdLessonIndex], ...THIRD_THIRTEENTH_LECTURE, courseLectureKey: "third-lecture-13" };
       else lessons.push({ ...THIRD_THIRTEENTH_LECTURE, courseLectureKey: "third-lecture-13" });
 
+      // المحاضرة الرابعة عشرة: امتحان أولًا، ثم الفيديو، ثم واجب بعد 30% ثم فيديو الواجب بعد التسليم
+      const fourteenthThirdLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-14" || lesson?.courseLectureKey === "third-lecture-14");
+      if (fourteenthThirdLessonIndex >= 0) lessons[fourteenthThirdLessonIndex] = { ...lessons[fourteenthThirdLessonIndex], ...THIRD_FOURTEENTH_LECTURE, courseLectureKey: "third-lecture-14" };
+      else lessons.push({ ...THIRD_FOURTEENTH_LECTURE, courseLectureKey: "third-lecture-14" });
+
       // مراجعة شهر أكتوبر: تفتح مباشرة دون امتحان أو واجب.
       const octoberReviewIndex = lessons.findIndex(
         (lesson) =>
@@ -2475,7 +2548,7 @@ function AllCourses({
       }
 
       // المحاضرات الثامنة ثم التاسعة ثم العاشرة تكون دائمًا آخر عناصر الكورس.
-      for (const lectureNumber of ["8", "9", "10", "11", "12", "13"]) {
+      for (const lectureNumber of ["8", "9", "10", "11", "12", "13", "14"]) {
         const lastIndex = lessons.findIndex((lesson) => lesson?.id === `lesson-${lectureNumber}` || lesson?.courseLectureKey === `third-lecture-${lectureNumber}`);
         if (lastIndex >= 0 && lastIndex !== lessons.length - 1) {
           const [movedLesson] = lessons.splice(lastIndex, 1);
@@ -3069,6 +3142,31 @@ function AllCourses({
                   lessons: [],
                 });
 
+          const secondMonthFourExists =
+            loadedCourses.some(
+              (course) => course.id === "second-month-4-course"
+            );
+
+          const secondMonthFourCourse =
+            secondMonthFourExists
+              ? null
+              : {
+                  id: "second-month-4-course",
+                  title: "كورس الشهر الرابع - الصف الثاني الثانوي",
+                  grade: "الثاني الثانوي",
+                  description: "كورس الشهر الرابع للصف الثاني الثانوي.",
+                  price: secondMonthOneCourse?.price ?? 150,
+                  active: true,
+                  isPublished: true,
+                  status: "active",
+                  lessons: [
+                    {
+                      ...SECOND_SECONDARY_THIRTEENTH_LECTURE,
+                      courseLectureKey: "second-secondary-lecture-13",
+                    },
+                  ],
+                };
+
           const thirdMonthFourExists =
             loadedCourses.some(
               (course) =>
@@ -3122,6 +3220,9 @@ function AllCourses({
               : []),
             ...(thirdMonthFourCourse
               ? [thirdMonthFourCourse]
+              : []),
+            ...(secondMonthFourCourse
+              ? [secondMonthFourCourse]
               : []),
             SECOND_FREE_INTRO_COURSE,
           ]);
@@ -3308,7 +3409,8 @@ function AllCourses({
               "second-month-course": 1,
               "second-month-2-course": 2,
               "second-month-3-course": 3,
-              "second-free-intro-course": 4,
+              "second-month-4-course": 4,
+              "second-free-intro-course": 5,
             };
 
             return (
@@ -3674,7 +3776,9 @@ function AllCourses({
         lesson.id === "lesson-12" ||
         lesson.courseLectureKey === "third-lecture-12" ||
         lesson.id === "lesson-13" ||
-        lesson.courseLectureKey === "third-lecture-13"
+        lesson.courseLectureKey === "third-lecture-13" ||
+        lesson.id === "lesson-14" ||
+        lesson.courseLectureKey === "third-lecture-14"
       ) &&
       hasComprehensiveCourseSubscription(course)
     ) {
@@ -4985,6 +5089,13 @@ function AllCourses({
 
     if (
       course.id ===
+      "second-month-4-course"
+    ) {
+      return secondMonth4Course;
+    }
+
+    if (
+      course.id ===
       "second-term-course"
     ) {
       return secondTermCourse;
@@ -5487,6 +5598,16 @@ function AllCourses({
       }
 
       /*
+        تالتة ثانوي - المحاضرة الرابعة عشرة
+      */
+      else if (
+        ["third-month-4-course", "third-term-course"].includes(course.id) &&
+        lesson.id === "lesson-14"
+      ) {
+        window.alert("سلّم امتحان المحاضرة الرابعة عشرة أولًا لفتح فيديو المحاضرة.");
+      }
+
+      /*
         تانية ثانوي - المحاضرتان التاسعة والعاشرة
       */
       else if (
@@ -5509,6 +5630,11 @@ function AllCourses({
         lesson.id === "lesson-12"
       ) {
         window.alert("سلّم امتحان المحاضرة الثانية عشرة أولًا لفتح فيديو المحاضرة.");
+      } else if (
+        ["second-month-4-course", "second-term-course"].includes(course.id) &&
+        lesson.id === "lesson-13"
+      ) {
+        window.alert("سلّم امتحان المحاضرة الثالثة عشرة أولًا لفتح فيديو المحاضرة.");
       } else {
         window.alert(
           "سلّم الامتحان السابق أولًا لفتح فيديو المحاضرة."
@@ -7147,6 +7273,14 @@ function AllCourses({
       ["second-month-3-course", "second-term-course"].includes(course.id) &&
       (finalExamKey === SECOND_LECTURE_12_EXAM_KEY || examKey === SECOND_LECTURE_12_EXAM_KEY);
 
+    const isSecondLectureThirteenExam =
+      ["second-month-4-course", "second-term-course"].includes(course.id) &&
+      (finalExamKey === SECOND_LECTURE_13_EXAM_KEY || examKey === SECOND_LECTURE_13_EXAM_KEY);
+
+    const isThirdLectureFourteenExam =
+      ["third-month-4-course", "third-term-course"].includes(course.id) &&
+      (finalExamKey === THIRD_LECTURE_14_EXAM_KEY || examKey === THIRD_LECTURE_14_EXAM_KEY);
+
     const isThirdLectureNineExam =
       ["third-month-3-course", "third-term-course"].includes(course.id) &&
       (finalExamKey === THIRD_LECTURE_9_EXAM_KEY || examKey === THIRD_LECTURE_9_EXAM_KEY);
@@ -7386,9 +7520,11 @@ function AllCourses({
       // امتحان المحاضرة الحادية عشر لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
     } else if (isThirdLectureTwelveExam) {
       // امتحان المحاضرة الثانية عشرة لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
+    } else if (isThirdLectureFourteenExam) {
+      // امتحان المحاضرة الرابعة عشرة لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
     } else if (isThirdLectureThirteenExam) {
       // امتحان المحاضرة الثالثة عشرة لتالتة ثانوي يفتح قبل المحاضرة ولا يتطلب مشاهدتها.
-    } else if (isSecondLectureNineExam || isSecondLectureTenExam || isSecondLectureElevenExam || isSecondLectureTwelveExam) {
+    } else if (isSecondLectureNineExam || isSecondLectureTenExam || isSecondLectureElevenExam || isSecondLectureTwelveExam || isSecondLectureThirteenExam) {
       // امتحانا المحاضرتين التاسعة والعاشرة لتانية ثانوي يفتحان قبل المحاضرة ولا يتطلبان مشاهدتها.
     } else if (
       isThirdLectureFiveExam
@@ -8444,6 +8580,9 @@ function AllCourses({
           isSecondLecture12ExamCompleted={isExamCompleted(
             SECOND_LECTURE_12_EXAM_ID
           )}
+          isSecondLecture13ExamCompleted={isExamCompleted(
+            SECOND_LECTURE_13_EXAM_ID
+          )}
           isSecondComprehensiveExamCompleted={
             isExamCompleted("secondMonthComprehensiveExam") ||
             isExamCompleted("second-month-comprehensive") ||
@@ -8466,6 +8605,9 @@ function AllCourses({
           )}
           isThirdLecture13ExamCompleted={isExamCompleted(
             THIRD_LECTURE_13_EXAM_ID
+          )}
+          isThirdLecture14ExamCompleted={isExamCompleted(
+            THIRD_LECTURE_14_EXAM_ID
           )}
           isThirdComprehensiveExamCompleted={
             isExamCompleted("comprehensive-exam") ||

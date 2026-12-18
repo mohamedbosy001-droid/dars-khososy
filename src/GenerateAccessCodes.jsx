@@ -102,6 +102,17 @@ const gradesData = [
 
     month3Prefix: "SM3",
 
+    /*
+      الشهر الرابع
+    */
+    month4CourseId:
+      "second-month-4-course",
+
+    month4CourseTitle:
+      "كورس الشهر الرابع - الصف الثاني الثانوي",
+
+    month4Prefix: "SM4",
+
     termCourseId:
       "second-term-course",
 
@@ -1386,7 +1397,7 @@ ${finishedGroups} / ${totalGroups}`
               </option>
             )}
 
-            {grade === "الثالث الثانوي" && (
+            {(grade === "الثاني الثانوي" || grade === "الثالث الثانوي") && (
               <option value="month4">
                 كود الشهر الرابع
               </option>
