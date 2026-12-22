@@ -54,6 +54,7 @@ import firstTermCourse from "./assets/first-term.jpeg";
 import secondMonthCourse from "./assets/second-month.jpeg";
 import secondMonth2Course from "./assets/second-2month.jpeg";
 import secondTermCourse from "./assets/second-term.jpeg";
+import secondTerm2Course from "./assets/second-term2.jpeg";
 import thirdMonthCourse from "./assets/third-month.jpeg";
 import thirdMonth2Course from "./assets/coursemonth2.jpeg";
 import thirdTermCourse from "./assets/third-term.jpeg";
@@ -123,6 +124,8 @@ const FIRST_LECTURE_7_EXAM_KEY = "firstLecture7Exam";
 const FIRST_LECTURE_7_EXAM_ID = "first-lecture-7-exam";
 const FIRST_LECTURE_8_EXAM_KEY = "firstLecture8Exam";
 const FIRST_LECTURE_8_EXAM_ID = "first-lecture-8-exam";
+const FIRST_FINAL_REVISION_LECTURE_2_EXAM_KEY = "firstFinalRevisionLecture2Exam";
+const FIRST_FINAL_REVISION_LECTURE_2_EXAM_ID = "first-final-revision-lecture-2-exam";
 
 /*
   ============================
@@ -503,6 +506,25 @@ const FIRST_FINAL_REVISION_LECTURE_1 = {
   courseLectureKey: "first-final-revision-lecture-1",
 };
 
+const FIRST_FINAL_REVISION_LECTURE_2 = {
+  id: "final-revision-lecture-2",
+  title: "المحاضرة الثانية كورس المراجعة النهائية شرح البلاغة بالكامل",
+  description: "سلّم امتحان المحاضرة الثانية أولًا لفتح فيديو المحاضرة، وبعد مشاهدة 30% يفتح فيديو الواجب.",
+  youtubeUrl: "https://youtu.be/0S56G-Ar914?si=E0c2tfF1MVxWhBPD",
+  videoUrl: "https://youtu.be/0S56G-Ar914?si=E0c2tfF1MVxWhBPD",
+  videoTitle: "المحاضرة الثانية كورس المراجعة النهائية شرح البلاغة بالكامل",
+  exam1: true,
+  exam1Key: FIRST_FINAL_REVISION_LECTURE_2_EXAM_KEY,
+  exam1Title: "امتحان المحاضرة الثانية",
+  requiresPreviousExam: true,
+  requiredExamId: FIRST_FINAL_REVISION_LECTURE_2_EXAM_ID,
+  homeworkEnabled: true,
+  homeworkVideoOnly: true,
+  homeworkTitle: "واجب المحاضرة الثانية في المراجعات النهائية البلاغة",
+  homeworkVideoUrl: "https://youtu.be/S6JGgNIi2sQ?si=oJyHbDL-OmleJON4",
+  courseLectureKey: "first-final-revision-lecture-2",
+};
+
 /*
   مراجعة شهر نوفمبر - أولى ثانوي
   فيديو المراجعة، وتحته مباشرة الملزمة (ملف PDF)
@@ -796,8 +818,8 @@ const SECOND_SECONDARY_THIRTEENTH_LECTURE = {
   id: "lesson-13",
   title: "المحاضرة الثالثة عشرة درس حقوق الإنسان بين العالمية والخصوصية وقصة الأرض",
   description: "سلّم امتحان المحاضرة الثالثة عشرة أولًا لفتح فيديو المحاضرة، وبعد مشاهدة 30% يفتح فيديو الواجب.",
-  youtubeUrl: "https://youtu.be/oFQ-crQkI7s?si=DVuVCATWWDK0DG2M",
-  videoUrl: "https://youtu.be/oFQ-crQkI7s?si=DVuVCATWWDK0DG2M",
+  youtubeUrl: "https://youtu.be/zMVvT2-5_B0",
+  videoUrl: "https://youtu.be/zMVvT2-5_B0",
   videoTitle: "المحاضرة الثالثة عشرة درس حقوق الإنسان بين العالمية والخصوصية وقصة الأرض",
   exam1: true,
   exam1Key: SECOND_LECTURE_13_EXAM_KEY,
@@ -1695,6 +1717,9 @@ function AllCourses({
           {
             ...FIRST_FINAL_REVISION_LECTURE_1,
           },
+          {
+            ...FIRST_FINAL_REVISION_LECTURE_2,
+          },
         ],
       };
     }
@@ -1868,6 +1893,11 @@ function AllCourses({
         const tenthFirstLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-10" || lesson?.courseLectureKey === "first-secondary-lecture-10");
         if (tenthFirstLessonIndex >= 0) lessons[tenthFirstLessonIndex] = { ...lessons[tenthFirstLessonIndex], ...FIRST_SECONDARY_TENTH_LECTURE, courseLectureKey: "first-secondary-lecture-10" };
         else lessons.push({ ...FIRST_SECONDARY_TENTH_LECTURE, courseLectureKey: "first-secondary-lecture-10" });
+
+        // المحاضرة الثانية - المراجعة النهائية تظهر أيضًا داخل كورس الترم الأول لأولى ثانوي.
+        const finalRevisionTwoIndex = lessons.findIndex((lesson) => lesson?.id === "final-revision-lecture-2" || lesson?.courseLectureKey === "first-final-revision-lecture-2");
+        if (finalRevisionTwoIndex >= 0) lessons[finalRevisionTwoIndex] = { ...lessons[finalRevisionTwoIndex], ...FIRST_FINAL_REVISION_LECTURE_2 };
+        else lessons.push({ ...FIRST_FINAL_REVISION_LECTURE_2 });
       }
 
       // مراجعة شهر أكتوبر - فيديو فقط بدون امتحان أو واجب
@@ -3001,6 +3031,9 @@ function AllCourses({
                     {
                       ...FIRST_FINAL_REVISION_LECTURE_1,
                     },
+                    {
+                      ...FIRST_FINAL_REVISION_LECTURE_2,
+                    },
                   ],
                 };
 
@@ -3142,6 +3175,26 @@ function AllCourses({
                   lessons: [],
                 });
 
+          const secondTermTwoExists =
+            loadedCourses.some(
+              (course) => course.id === "second-term-2-course"
+            );
+
+          const secondTermTwoCourse =
+            secondTermTwoExists
+              ? null
+              : {
+                  id: "second-term-2-course",
+                  title: "كورس الترم الثاني - الصف الثاني الثانوي",
+                  grade: "الثاني الثانوي",
+                  description: "كورس الترم الثاني للصف الثاني الثانوي.",
+                  price: secondMonthOneCourse?.price ?? 150,
+                  active: true,
+                  isPublished: true,
+                  status: "active",
+                  lessons: [],
+                };
+
           const secondMonthFourExists =
             loadedCourses.some(
               (course) => course.id === "second-month-4-course"
@@ -3223,6 +3276,9 @@ function AllCourses({
               : []),
             ...(secondMonthFourCourse
               ? [secondMonthFourCourse]
+              : []),
+            ...(secondTermTwoCourse
+              ? [secondTermTwoCourse]
               : []),
             SECOND_FREE_INTRO_COURSE,
           ]);
@@ -3406,11 +3462,12 @@ function AllCourses({
           ) {
             const secondOrder = {
               "second-term-course": 0,
-              "second-month-course": 1,
-              "second-month-2-course": 2,
-              "second-month-3-course": 3,
-              "second-month-4-course": 4,
-              "second-free-intro-course": 5,
+              "second-term-2-course": 1,
+              "second-month-course": 2,
+              "second-month-2-course": 3,
+              "second-month-3-course": 4,
+              "second-month-4-course": 5,
+              "second-free-intro-course": 6,
             };
 
             return (
@@ -5092,6 +5149,13 @@ function AllCourses({
       "second-month-4-course"
     ) {
       return secondMonth4Course;
+    }
+
+    if (
+      course.id ===
+      "second-term-2-course"
+    ) {
+      return secondTerm2Course;
     }
 
     if (
@@ -7241,6 +7305,10 @@ function AllCourses({
       (course.id === "first-month-2-course" || course.id === "first-term-course") &&
       (finalExamKey === FIRST_LECTURE_8_EXAM_KEY || examKey === FIRST_LECTURE_8_EXAM_KEY);
 
+    const isFirstFinalRevisionLecture2Exam =
+      ["first-final-revision-course", "first-term-course"].includes(course.id) &&
+      (finalExamKey === FIRST_FINAL_REVISION_LECTURE_2_EXAM_KEY || examKey === FIRST_FINAL_REVISION_LECTURE_2_EXAM_KEY);
+
     const isThirdLectureEightExam =
       ["third-month-2-course", "third-term-course"].includes(course.id) &&
       (finalExamKey === THIRD_LECTURE_8_EXAM_KEY || examKey === THIRD_LECTURE_8_EXAM_KEY);
@@ -7295,7 +7363,7 @@ function AllCourses({
         window.alert("اشتركي في الشهر أو فعّلي الامتحان الشامل بكود الحصة أولًا.");
         return;
       }
-    } else if (isFirstLectureFourExam || isFirstLectureFiveExam || isFirstLectureSixExam || isFirstLectureSevenExam || isFirstLectureEightExam) {
+    } else if (isFirstLectureFourExam || isFirstLectureFiveExam || isFirstLectureSixExam || isFirstLectureSevenExam || isFirstLectureEightExam || isFirstFinalRevisionLecture2Exam) {
       // امتحانات أولى ثانوي قبل المحاضرات الرابعة والخامسة والسادسة والسابعة والثامنة؛ لا تشترط مشاهدة الفيديو أولًا.
     } else if (
       isSecondLectureOneExam
@@ -8549,6 +8617,9 @@ function AllCourses({
           )}
           isFirstLecture8ExamCompleted={isExamCompleted(
             FIRST_LECTURE_8_EXAM_ID
+          )}
+          isFirstFinalRevisionLecture2ExamCompleted={isExamCompleted(
+            FIRST_FINAL_REVISION_LECTURE_2_EXAM_ID
           )}
           isSecondLecture1ExamCompleted={isExamCompleted(
             SECOND_LECTURE_1_EXAM_ID

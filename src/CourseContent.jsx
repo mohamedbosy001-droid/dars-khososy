@@ -69,6 +69,7 @@ function CourseContent({
   isFirstLecture6ExamCompleted = false,
   isFirstLecture7ExamCompleted = false,
   isFirstLecture8ExamCompleted = false,
+  isFirstFinalRevisionLecture2ExamCompleted = false,
 
   /*
     هل امتحان المحاضرة الأولى
@@ -846,6 +847,10 @@ function CourseContent({
                 (course.id === "first-month-2-course" || course.id === "first-term-course") &&
                 (lesson.id === "lesson-7" || lesson.courseLectureKey === "first-secondary-lecture-7");
 
+              const isFirstFinalRevisionLecture2 =
+                ["first-final-revision-course", "first-term-course"].includes(course?.id) &&
+                (lesson.id === "final-revision-lecture-2" || lesson.courseLectureKey === "first-final-revision-lecture-2");
+
               const isFirstEighthLesson =
                 (course.id === "first-month-2-course" || course.id === "first-term-course") &&
                 (lesson.id === "lesson-8" || lesson.courseLectureKey === "first-secondary-lecture-8");
@@ -1009,6 +1014,7 @@ function CourseContent({
                     !isFirstSixthLesson &&
                     !isFirstSeventhLesson &&
                     !isFirstEighthLesson &&
+                    !isFirstFinalRevisionLecture2 &&
                     !isSecondSecondLesson &&
                     !isSecondThirdLessonForExam &&
                     !isSecondFourthLesson &&
@@ -1060,6 +1066,10 @@ function CourseContent({
                   (
                     isFirstEighthLesson &&
                     isFirstLecture8ExamCompleted
+                  ) ||
+                  (
+                    isFirstFinalRevisionLecture2 &&
+                    isFirstFinalRevisionLecture2ExamCompleted
                   ) ||
                   (
                     isSecondSecondLesson &&
@@ -1846,6 +1856,32 @@ function CourseContent({
                             </p>
                           </div>
                           {isFirstLecture6ExamCompleted && <FaCheckCircle className="course-content-completed-icon" />}
+                        </button>
+                      )}
+
+                      {/* امتحان المحاضرة الثانية - أولى ثانوي */}
+                      {isFirstFinalRevisionLecture2 && hasValue(lesson.exam1Key) && (
+                        <button
+                          type="button"
+                          className={`course-content-card exam-card ${unlocked ? "available" : "locked"}`}
+                          disabled={!unlocked}
+                          onClick={() => onOpenExam?.(lesson, lesson.exam1Key || "firstFinalRevisionLecture2Exam")}
+                          style={{ width: "100%", marginBottom: "14px" }}
+                        >
+                          <div className="course-content-card-icon">
+                            {unlocked ? (isFirstFinalRevisionLecture2ExamCompleted ? <FaCheckCircle /> : <FaClipboardCheck />) : <FaLock />}
+                          </div>
+                          <div className="course-content-card-info">
+                            <h3>{lesson.exam1Title || "امتحان المحاضرة الثانية"}</h3>
+                            <p>
+                              {!unlocked
+                                ? "فعّل المحاضرة الثانية بالكود أولًا"
+                                : isFirstFinalRevisionLecture2ExamCompleted
+                                  ? "تم تسليم الامتحان - يمكنك مراجعة النتيجة"
+                                  : "سلّم الامتحان أولًا لفتح فيديو المحاضرة الثانية"}
+                            </p>
+                          </div>
+                          {isFirstFinalRevisionLecture2ExamCompleted && <FaCheckCircle className="course-content-completed-icon" />}
                         </button>
                       )}
 
@@ -2894,6 +2930,9 @@ function CourseContent({
                                                     : isFirstSeventhLesson &&
                                                   !isFirstLecture7ExamCompleted
                                                 ? "سلّم امتحان المحاضرة السابعة أولًا لفتح فيديو الشرح"
+                                                : isFirstFinalRevisionLecture2 &&
+                                                    !isFirstFinalRevisionLecture2ExamCompleted
+                                                  ? "سلّم امتحان المحاضرة الثانية أولًا لفتح فيديو الشرح"
                                                 : isFirstEighthLesson &&
                                                     !isFirstLecture8ExamCompleted
                                                   ? "سلّم امتحان المحاضرة الثامنة أولًا لفتح فيديو الشرح"
@@ -3372,6 +3411,7 @@ function CourseContent({
                           !isFirstSixthLesson &&
                           !isFirstSeventhLesson &&
                           !isFirstEighthLesson &&
+                          !isFirstFinalRevisionLecture2 &&
                           !isSecondFifthLesson &&
                           !isSecondSixthLesson &&
                           !showFirstSecondaryExamBeforeFourthLesson && (
