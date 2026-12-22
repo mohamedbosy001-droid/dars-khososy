@@ -113,6 +113,17 @@ const gradesData = [
 
     month4Prefix: "SM4",
 
+    /*
+      كورس الترم الثاني
+    */
+    term2CourseId:
+      "second-term-2-course",
+
+    term2CourseTitle:
+      "كورس الترم الثاني - الصف الثاني الثانوي",
+
+    term2Prefix: "ST2",
+
     termCourseId:
       "second-term-course",
 
@@ -291,6 +302,10 @@ function GenerateAccessCodes() {
       return "الشهر الرابع";
     }
 
+    if (type === "term2") {
+      return "كورس الترم الثاني";
+    }
+
     if (type === "revision") {
       return "المراجعة النهائية";
     }
@@ -348,6 +363,13 @@ function GenerateAccessCodes() {
       return (
         gradeData.month4Prefix ||
         "M4"
+      );
+    }
+
+    if (type === "term2") {
+      return (
+        gradeData.term2Prefix ||
+        "T2"
       );
     }
 
@@ -449,6 +471,16 @@ function GenerateAccessCodes() {
 
         courseTitle:
           gradeData.month4CourseTitle,
+      };
+    }
+
+    if (type === "term2") {
+      return {
+        courseId:
+          gradeData.term2CourseId,
+
+        courseTitle:
+          gradeData.term2CourseTitle,
       };
     }
 
@@ -579,6 +611,7 @@ function GenerateAccessCodes() {
         type === "month2" ||
         type === "month3" ||
         type === "month4" ||
+        type === "term2" ||
         type === "revision"
           ? "month"
           : type,
@@ -599,6 +632,7 @@ function GenerateAccessCodes() {
         type === "month2" ||
         type === "month3" ||
         type === "month4" ||
+        type === "term2" ||
         type === "revision"
           ? "month"
           : type,
@@ -647,6 +681,16 @@ function GenerateAccessCodes() {
       !gradesData.find((item) => item.grade === newGrade)?.revisionCourseId &&
       accessType ===
         "revision"
+    ) {
+      setAccessType(
+        "month"
+      );
+    }
+
+    if (
+      !gradesData.find((item) => item.grade === newGrade)?.term2CourseId &&
+      accessType ===
+        "term2"
     ) {
       setAccessType(
         "month"
@@ -832,6 +876,17 @@ function GenerateAccessCodes() {
     ) {
       setMessage(
         "❌ كود المراجعة النهائية غير مهيأ لهذه السنة الدراسية."
+      );
+
+      return;
+    }
+
+    if (
+      accessType === "term2" &&
+      !selectedGradeData.term2CourseId
+    ) {
+      setMessage(
+        "❌ كود كورس الترم الثاني غير مهيأ لهذه السنة الدراسية."
       );
 
       return;
@@ -1400,6 +1455,12 @@ ${finishedGroups} / ${totalGroups}`
             {(grade === "الثاني الثانوي" || grade === "الثالث الثانوي") && (
               <option value="month4">
                 كود الشهر الرابع
+              </option>
+            )}
+
+            {grade === "الثاني الثانوي" && (
+              <option value="term2">
+                كود كورس الترم الثاني
               </option>
             )}
 
