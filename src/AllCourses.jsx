@@ -1282,6 +1282,21 @@ const THIRD_FIFTEENTH_PART_2_LECTURE = {
   courseLectureKey: "third-lecture-15-part-2",
 };
 
+const THIRD_FIFTEENTH_PROSE_LECTURE = {
+  id: "lesson-15-prose",
+  title: "المحاضرة الخامسة عشرة تالتة ثانوي شرح أدب النثر",
+  description: "",
+  youtubeUrl: "https://youtu.be/l9l5vZR6zAM",
+  videoUrl: "https://youtu.be/l9l5vZR6zAM",
+  videoTitle: "المحاضرة الخامسة عشرة تالتة ثانوي شرح أدب النثر",
+  exam1: false,
+  exam1Key: "",
+  exam1Title: "",
+  homeworkEnabled: false,
+  protectedVideo: true,
+  courseLectureKey: "third-lecture-15-prose",
+};
+
 function renderUnderlinedQuestionText(text) {
   if (
     typeof text !== "string" ||
@@ -2312,6 +2327,9 @@ function AllCourses({
           {
             ...THIRD_FIFTEENTH_PART_2_LECTURE,
           },
+          {
+            ...THIRD_FIFTEENTH_PROSE_LECTURE,
+          },
         ],
       };
     }
@@ -2615,6 +2633,9 @@ function AllCourses({
       const fifteenthPart2ThirdIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-15-part-2" || lesson?.courseLectureKey === "third-lecture-15-part-2");
       if (fifteenthPart2ThirdIndex >= 0) lessons[fifteenthPart2ThirdIndex] = { ...lessons[fifteenthPart2ThirdIndex], ...THIRD_FIFTEENTH_PART_2_LECTURE };
       else lessons.push({ ...THIRD_FIFTEENTH_PART_2_LECTURE });
+      const fifteenthProseThirdIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-15-prose" || lesson?.courseLectureKey === "third-lecture-15-prose");
+      if (fifteenthProseThirdIndex >= 0) lessons[fifteenthProseThirdIndex] = { ...lessons[fifteenthProseThirdIndex], ...THIRD_FIFTEENTH_PROSE_LECTURE };
+      else lessons.push({ ...THIRD_FIFTEENTH_PROSE_LECTURE });
 
       // مراجعة شهر أكتوبر: تفتح مباشرة دون امتحان أو واجب.
       const octoberReviewIndex = lessons.findIndex(
@@ -2644,7 +2665,7 @@ function AllCourses({
       }
 
       // المحاضرات الثامنة ثم التاسعة ثم العاشرة تكون دائمًا آخر عناصر الكورس.
-      for (const lectureNumber of ["8", "9", "10", "11", "12", "13", "14", "15", "15-part-2"]) {
+      for (const lectureNumber of ["8", "9", "10", "11", "12", "13", "14", "15", "15-part-2", "15-prose"]) {
         const lastIndex = lessons.findIndex((lesson) => lesson?.id === `lesson-${lectureNumber}` || lesson?.courseLectureKey === `third-lecture-${lectureNumber}`);
         if (lastIndex >= 0 && lastIndex !== lessons.length - 1) {
           const [movedLesson] = lessons.splice(lastIndex, 1);
@@ -3908,7 +3929,9 @@ function AllCourses({
         lesson.id === "lesson-15" ||
         lesson.courseLectureKey === "third-lecture-15" ||
         lesson.id === "lesson-15-part-2" ||
-        lesson.courseLectureKey === "third-lecture-15-part-2"
+        lesson.courseLectureKey === "third-lecture-15-part-2" ||
+        lesson.id === "lesson-15-prose" ||
+        lesson.courseLectureKey === "third-lecture-15-prose"
       ) &&
       hasComprehensiveCourseSubscription(course)
     ) {
@@ -7861,6 +7884,7 @@ function AllCourses({
 
           <div
             className="course-youtube-wrapper"
+            style={{ position: "relative" }}
             onContextMenu={(
               event
             ) =>
@@ -7934,6 +7958,44 @@ function AllCourses({
                   className="youtube-link-blocker"
                   aria-hidden="true"
                 />
+
+                {activeLesson?.lesson?.protectedVideo && (
+                  <>
+                    {/* يخفي عنوان الفيديو وأزرار المشاركة وفتح اليوتيوب أعلى المشغل */}
+                    <div
+                      aria-hidden="true"
+                      onClick={(event) => event.stopPropagation()}
+                      onContextMenu={(event) => event.preventDefault()}
+                      style={{
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        height: "22%",
+                        minHeight: "56px",
+                        background: "#000",
+                        zIndex: 5,
+                        pointerEvents: "auto",
+                      }}
+                    />
+                    {/* يخفي شعار اليوتيوب أسفل المشغل */}
+                    <div
+                      aria-hidden="true"
+                      onClick={(event) => event.stopPropagation()}
+                      onContextMenu={(event) => event.preventDefault()}
+                      style={{
+                        position: "absolute",
+                        bottom: 0,
+                        right: 0,
+                        width: "110px",
+                        height: "46px",
+                        background: "#000",
+                        zIndex: 5,
+                        pointerEvents: "auto",
+                      }}
+                    />
+                  </>
+                )}
               </>
             ) : (
               <div>

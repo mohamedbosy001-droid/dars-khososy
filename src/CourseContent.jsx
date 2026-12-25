@@ -383,6 +383,9 @@ function CourseContent({
       lesson?.id === "lesson-15-part-2" || lesson?.courseLectureKey === "third-lecture-15-part-2";
     const fifteenthLessonItem = ordered.find(isFifteenthLessonItem);
     const fifteenthPart2LessonItem = ordered.find(isFifteenthPart2LessonItem);
+    const isFifteenthProseLessonItem = (lesson) =>
+      lesson?.id === "lesson-15-prose" || lesson?.courseLectureKey === "third-lecture-15-prose";
+    const fifteenthProseLessonItem = ordered.find(isFifteenthProseLessonItem);
     const octoberReviewItem = ordered.find(isOctoberReviewItem);
     const finalOrdered = ordered.filter(
       (lesson) =>
@@ -395,6 +398,7 @@ function CourseContent({
         !isFourteenthLessonItem(lesson) &&
         !isFifteenthLessonItem(lesson) &&
         !isFifteenthPart2LessonItem(lesson) &&
+        !isFifteenthProseLessonItem(lesson) &&
         !isOctoberReviewItem(lesson)
     );
 
@@ -527,6 +531,18 @@ function CourseContent({
             ? fourteenthIdx4 + 1
             : finalOrdered.length;
       finalOrdered.splice(fifteenthPart2Pos, 0, fifteenthPart2LessonItem);
+    }
+
+    if (fifteenthProseLessonItem) {
+      const fifteenthPart2Idx = finalOrdered.findIndex(isFifteenthPart2LessonItem);
+      const fifteenthIdx3 = finalOrdered.findIndex(isFifteenthLessonItem);
+      const fifteenthProsePos =
+        fifteenthPart2Idx >= 0
+          ? fifteenthPart2Idx + 1
+          : fifteenthIdx3 >= 0
+            ? fifteenthIdx3 + 1
+            : finalOrdered.length;
+      finalOrdered.splice(fifteenthProsePos, 0, fifteenthProseLessonItem);
     }
 
     if (octoberReviewItem) finalOrdered.push(octoberReviewItem);
