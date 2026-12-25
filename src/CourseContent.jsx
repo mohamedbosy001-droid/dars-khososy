@@ -377,6 +377,12 @@ function CourseContent({
     const isFourteenthLessonItem = (lesson) =>
       lesson?.id === "lesson-14" || lesson?.courseLectureKey === "third-lecture-14";
     const fourteenthLessonItem = ordered.find(isFourteenthLessonItem);
+    const isFifteenthLessonItem = (lesson) =>
+      lesson?.id === "lesson-15" || lesson?.courseLectureKey === "third-lecture-15";
+    const isFifteenthPart2LessonItem = (lesson) =>
+      lesson?.id === "lesson-15-part-2" || lesson?.courseLectureKey === "third-lecture-15-part-2";
+    const fifteenthLessonItem = ordered.find(isFifteenthLessonItem);
+    const fifteenthPart2LessonItem = ordered.find(isFifteenthPart2LessonItem);
     const octoberReviewItem = ordered.find(isOctoberReviewItem);
     const finalOrdered = ordered.filter(
       (lesson) =>
@@ -387,6 +393,8 @@ function CourseContent({
         !isTwelfthLessonItem(lesson) &&
         !isThirteenthLessonItem(lesson) &&
         !isFourteenthLessonItem(lesson) &&
+        !isFifteenthLessonItem(lesson) &&
+        !isFifteenthPart2LessonItem(lesson) &&
         !isOctoberReviewItem(lesson)
     );
 
@@ -495,6 +503,30 @@ function CourseContent({
             ? twelfthIdx3 + 1
             : finalOrdered.length;
       finalOrdered.splice(fourteenthPos, 0, fourteenthLessonItem);
+    }
+
+    if (fifteenthLessonItem) {
+      const fourteenthIdx3 = finalOrdered.findIndex(isFourteenthLessonItem);
+      const thirteenthIdx3 = finalOrdered.findIndex(isThirteenthLessonItem);
+      const fifteenthPos =
+        fourteenthIdx3 >= 0
+          ? fourteenthIdx3 + 1
+          : thirteenthIdx3 >= 0
+            ? thirteenthIdx3 + 1
+            : finalOrdered.length;
+      finalOrdered.splice(fifteenthPos, 0, fifteenthLessonItem);
+    }
+
+    if (fifteenthPart2LessonItem) {
+      const fifteenthIdx2 = finalOrdered.findIndex(isFifteenthLessonItem);
+      const fourteenthIdx4 = finalOrdered.findIndex(isFourteenthLessonItem);
+      const fifteenthPart2Pos =
+        fifteenthIdx2 >= 0
+          ? fifteenthIdx2 + 1
+          : fourteenthIdx4 >= 0
+            ? fourteenthIdx4 + 1
+            : finalOrdered.length;
+      finalOrdered.splice(fifteenthPart2Pos, 0, fifteenthPart2LessonItem);
     }
 
     if (octoberReviewItem) finalOrdered.push(octoberReviewItem);

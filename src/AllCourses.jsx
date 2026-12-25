@@ -833,6 +833,23 @@ const SECOND_SECONDARY_THIRTEENTH_LECTURE = {
   courseLectureKey: "second-secondary-lecture-13",
 };
 
+const SECOND_SECONDARY_FOURTEENTH_LECTURE = {
+  id: "lesson-14",
+  title: "المحاضرة الرابعة عشرة شرح العطف",
+  description: "بعد مشاهدة 30% من المحاضرة يفتح فيديو الواجب.",
+  youtubeUrl: "https://youtu.be/tHsIPFXv-Io",
+  videoUrl: "https://youtu.be/tHsIPFXv-Io",
+  videoTitle: "المحاضرة الرابعة عشرة شرح العطف",
+  exam1: false,
+  exam1Key: "",
+  exam1Title: "",
+  homeworkEnabled: true,
+  homeworkVideoOnly: true,
+  homeworkTitle: "فيديو واجب المحاضرة الرابعة عشرة شرح العطف",
+  homeworkVideoUrl: "https://youtu.be/AxT7Rn7Z-5g",
+  courseLectureKey: "second-secondary-lecture-14",
+};
+
 const SECOND_SECONDARY_TWELFTH_LECTURE = {
   id: "lesson-12",
   title: "المحاضرة الثانية عشرة البدل وقصة كفاح طيبة",
@@ -1235,6 +1252,34 @@ const THIRD_FOURTEENTH_LECTURE = {
   entryExamKey: THIRD_LECTURE_14_EXAM_KEY,
   entryExamTitle: "امتحان المحاضرة الرابعة عشر",
   courseLectureKey: "third-lecture-14",
+};
+
+const THIRD_FIFTEENTH_LECTURE = {
+  id: "lesson-15",
+  title: "المحاضرة الخامسة عشرة شرح البلاغة كاملة الجزء الاول",
+  description: "",
+  youtubeUrl: "https://youtu.be/f2K428FsvBg",
+  videoUrl: "https://youtu.be/f2K428FsvBg",
+  videoTitle: "المحاضرة الخامسة عشرة شرح البلاغة كاملة الجزء الاول",
+  exam1: false,
+  exam1Key: "",
+  exam1Title: "",
+  homeworkEnabled: false,
+  courseLectureKey: "third-lecture-15",
+};
+
+const THIRD_FIFTEENTH_PART_2_LECTURE = {
+  id: "lesson-15-part-2",
+  title: "المحاضرة الخامسة عشرة شرح البلاغة كاملة الجزء الثاني",
+  description: "",
+  youtubeUrl: "https://youtu.be/YNe954UuuK0",
+  videoUrl: "https://youtu.be/YNe954UuuK0",
+  videoTitle: "المحاضرة الخامسة عشرة شرح البلاغة كاملة الجزء الثاني",
+  exam1: false,
+  exam1Key: "",
+  exam1Title: "",
+  homeworkEnabled: false,
+  courseLectureKey: "third-lecture-15-part-2",
 };
 
 function renderUnderlinedQuestionText(text) {
@@ -1968,6 +2013,9 @@ function AllCourses({
             ...SECOND_SECONDARY_THIRTEENTH_LECTURE,
             courseLectureKey: "second-secondary-lecture-13",
           },
+          {
+            ...SECOND_SECONDARY_FOURTEENTH_LECTURE,
+          },
         ],
       };
     }
@@ -2154,6 +2202,10 @@ function AllCourses({
         const thirteenthSecondLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-13" || lesson?.courseLectureKey === "second-secondary-lecture-13");
         if (thirteenthSecondLessonIndex >= 0) lessons[thirteenthSecondLessonIndex] = { ...lessons[thirteenthSecondLessonIndex], ...SECOND_SECONDARY_THIRTEENTH_LECTURE, courseLectureKey: "second-secondary-lecture-13" };
         else lessons.push({ ...SECOND_SECONDARY_THIRTEENTH_LECTURE, courseLectureKey: "second-secondary-lecture-13" });
+
+        const fourteenthSecondLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-14" || lesson?.courseLectureKey === "second-secondary-lecture-14");
+        if (fourteenthSecondLessonIndex >= 0) lessons[fourteenthSecondLessonIndex] = { ...lessons[fourteenthSecondLessonIndex], ...SECOND_SECONDARY_FOURTEENTH_LECTURE };
+        else lessons.push({ ...SECOND_SECONDARY_FOURTEENTH_LECTURE });
       }
 
       // مراجعة أكتوبر: فيديو فقط في كورس الشهر الثاني وكورس الترم.
@@ -2253,6 +2305,12 @@ function AllCourses({
           {
             ...THIRD_FOURTEENTH_LECTURE,
             courseLectureKey: "third-lecture-14",
+          },
+          {
+            ...THIRD_FIFTEENTH_LECTURE,
+          },
+          {
+            ...THIRD_FIFTEENTH_PART_2_LECTURE,
           },
         ],
       };
@@ -2550,6 +2608,14 @@ function AllCourses({
       if (fourteenthThirdLessonIndex >= 0) lessons[fourteenthThirdLessonIndex] = { ...lessons[fourteenthThirdLessonIndex], ...THIRD_FOURTEENTH_LECTURE, courseLectureKey: "third-lecture-14" };
       else lessons.push({ ...THIRD_FOURTEENTH_LECTURE, courseLectureKey: "third-lecture-14" });
 
+      // المحاضرة الخامسة عشرة (جزءان): بدون امتحان أو واجب
+      const fifteenthThirdLessonIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-15" || lesson?.courseLectureKey === "third-lecture-15");
+      if (fifteenthThirdLessonIndex >= 0) lessons[fifteenthThirdLessonIndex] = { ...lessons[fifteenthThirdLessonIndex], ...THIRD_FIFTEENTH_LECTURE };
+      else lessons.push({ ...THIRD_FIFTEENTH_LECTURE });
+      const fifteenthPart2ThirdIndex = lessons.findIndex((lesson) => lesson?.id === "lesson-15-part-2" || lesson?.courseLectureKey === "third-lecture-15-part-2");
+      if (fifteenthPart2ThirdIndex >= 0) lessons[fifteenthPart2ThirdIndex] = { ...lessons[fifteenthPart2ThirdIndex], ...THIRD_FIFTEENTH_PART_2_LECTURE };
+      else lessons.push({ ...THIRD_FIFTEENTH_PART_2_LECTURE });
+
       // مراجعة شهر أكتوبر: تفتح مباشرة دون امتحان أو واجب.
       const octoberReviewIndex = lessons.findIndex(
         (lesson) =>
@@ -2578,7 +2644,7 @@ function AllCourses({
       }
 
       // المحاضرات الثامنة ثم التاسعة ثم العاشرة تكون دائمًا آخر عناصر الكورس.
-      for (const lectureNumber of ["8", "9", "10", "11", "12", "13", "14"]) {
+      for (const lectureNumber of ["8", "9", "10", "11", "12", "13", "14", "15", "15-part-2"]) {
         const lastIndex = lessons.findIndex((lesson) => lesson?.id === `lesson-${lectureNumber}` || lesson?.courseLectureKey === `third-lecture-${lectureNumber}`);
         if (lastIndex >= 0 && lastIndex !== lessons.length - 1) {
           const [movedLesson] = lessons.splice(lastIndex, 1);
@@ -3188,7 +3254,7 @@ function AllCourses({
                   title: "كورس الترم الثاني - الصف الثاني الثانوي",
                   grade: "الثاني الثانوي",
                   description: "كورس الترم الثاني للصف الثاني الثانوي.",
-                  price: secondMonthOneCourse?.price ?? 150,
+                  price: 400,
                   active: true,
                   isPublished: true,
                   status: "active",
@@ -3216,6 +3282,9 @@ function AllCourses({
                     {
                       ...SECOND_SECONDARY_THIRTEENTH_LECTURE,
                       courseLectureKey: "second-secondary-lecture-13",
+                    },
+                    {
+                      ...SECOND_SECONDARY_FOURTEENTH_LECTURE,
                     },
                   ],
                 };
@@ -3835,7 +3904,11 @@ function AllCourses({
         lesson.id === "lesson-13" ||
         lesson.courseLectureKey === "third-lecture-13" ||
         lesson.id === "lesson-14" ||
-        lesson.courseLectureKey === "third-lecture-14"
+        lesson.courseLectureKey === "third-lecture-14" ||
+        lesson.id === "lesson-15" ||
+        lesson.courseLectureKey === "third-lecture-15" ||
+        lesson.id === "lesson-15-part-2" ||
+        lesson.courseLectureKey === "third-lecture-15-part-2"
       ) &&
       hasComprehensiveCourseSubscription(course)
     ) {
