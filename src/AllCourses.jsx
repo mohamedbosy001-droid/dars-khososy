@@ -1297,6 +1297,119 @@ const THIRD_FIFTEENTH_PROSE_LECTURE = {
   courseLectureKey: "third-lecture-15-prose",
 };
 
+function ProtectedPlayerControls({ player }) {
+  const [playing, setPlaying] = useState(false);
+  const [current, setCurrent] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  useEffect(() => {
+    if (!player) return undefined;
+    const tick = async () => {
+      try {
+        const state = await player.getPlayerState();
+        setPlaying(state === 1);
+        setCurrent(Number(await player.getCurrentTime()) || 0);
+        setDuration(Number(await player.getDuration()) || 0);
+      } catch (error) {
+        // تجاهل أخطاء المشغل أثناء التحميل
+      }
+    };
+    tick();
+    const id = window.setInterval(tick, 500);
+    return () => window.clearInterval(id);
+  }, [player]);
+
+  const toggle = async () => {
+    if (!player) return;
+    try {
+      const state = await player.getPlayerState();
+      if (state === 1) player.pauseVideo();
+      else player.playVideo();
+    } catch (error) {
+      // تجاهل
+    }
+  };
+
+  const format = (value) => {
+    const total = Math.max(0, Math.floor(value || 0));
+    const m = Math.floor(total / 60);
+    const sec = String(total % 60).padStart(2, "0");
+    return `${m}:${sec}`;
+  };
+
+  return (
+    <>
+      {/* طبقة تغطي المشغل بالكامل: تمنع أي ضغطة من الوصول لليوتيوب */}
+      <div
+        aria-hidden="true"
+        onClick={toggle}
+        onContextMenu={(event) => event.preventDefault()}
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 5,
+          background: "transparent",
+          cursor: "pointer",
+        }}
+      />
+      <div
+        dir="ltr"
+        onClick={(event) => event.stopPropagation()}
+        onContextMenu={(event) => event.preventDefault()}
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: "46px",
+          display: "flex",
+          alignItems: "center",
+          gap: "10px",
+          padding: "0 12px",
+          background: "#000",
+          zIndex: 6,
+          color: "#fff",
+          fontSize: "13px",
+        }}
+      >
+        <button
+          type="button"
+          onClick={toggle}
+          style={{
+            background: "transparent",
+            border: "none",
+            color: "#fff",
+            fontSize: "18px",
+            cursor: "pointer",
+            width: "28px",
+          }}
+        >
+          {playing ? "❚❚" : "▶"}
+        </button>
+        <span>{format(current)}</span>
+        <input
+          type="range"
+          min={0}
+          max={duration || 1}
+          step={1}
+          value={Math.min(current, duration || 1)}
+          onChange={(event) => {
+            const next = Number(event.target.value);
+            setCurrent(next);
+            try {
+              player?.seekTo(next, true);
+            } catch (error) {
+              // تجاهل
+            }
+          }}
+          style={{ flex: 1 }}
+        />
+        <span>{format(duration)}</span>
+      </div>
+    </>
+  );
+}
+
 function renderUnderlinedQuestionText(text) {
   if (
     typeof text !== "string" ||
@@ -7908,7 +8021,7 @@ function AllCourses({
                     playerVars: {
                       autoplay: 1,
 
-                      controls: 1,
+                      controls: activeLesson?.lesson?.protectedVideo ? 0 : 1,
 
                       rel: 0,
 
@@ -7961,39 +8074,20 @@ function AllCourses({
 
                 {activeLesson?.lesson?.protectedVideo && (
                   <>
-                    {/* يخفي عنوان الفيديو وأزرار المشاركة وفتح اليوتيوب أعلى المشغل */}
+                    {/* يخفي عنوان الفيديو وأزرار المشاركة أعلى المشغل */}
                     <div
                       aria-hidden="true"
-                      onClick={(event) => event.stopPropagation()}
-                      onContextMenu={(event) => event.preventDefault()}
                       style={{
                         position: "absolute",
                         top: 0,
                         left: 0,
                         right: 0,
-                        height: "22%",
-                        minHeight: "56px",
+                        height: "52px",
                         background: "#000",
-                        zIndex: 5,
-                        pointerEvents: "auto",
+                        zIndex: 6,
                       }}
                     />
-                    {/* يخفي شعار اليوتيوب أسفل المشغل */}
-                    <div
-                      aria-hidden="true"
-                      onClick={(event) => event.stopPropagation()}
-                      onContextMenu={(event) => event.preventDefault()}
-                      style={{
-                        position: "absolute",
-                        bottom: 0,
-                        right: 0,
-                        width: "110px",
-                        height: "46px",
-                        background: "#000",
-                        zIndex: 5,
-                        pointerEvents: "auto",
-                      }}
-                    />
+                    <ProtectedPlayerControls player={youtubePlayer} />
                   </>
                 )}
               </>
